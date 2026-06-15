@@ -497,15 +497,6 @@
             <h2>⚙️ 练习设置</h2>
             <div class="settings-grid">
                 <div class="setting-item">
-                    <label>数字难度</label>
-                    <select id="difficulty">
-                        <option value="2">两位数</option>
-                        <option value="3" selected>三位数</option>
-                        <option value="4">四位数</option>
-                        <option value="mixed">混合</option>
-                    </select>
-                </div>
-                <div class="setting-item">
                     <label>题目数量</label>
                     <select id="total-count">
                         <option value="10">10题</option>
@@ -523,6 +514,15 @@
                         <option value="20">20秒/题</option>
                         <option value="30">30秒/题</option>
                     </select>
+                </div>
+                <div class="setting-item">
+                    <label>出题规则</label>
+                    <div style="padding: 10px; background: #f5f5f5; border-radius: 8px; font-size: 0.85em; color: var(--text);">
+                        加法：两位数＋两位数<br>
+                        减法：两位数－两位数<br>
+                        乘法：两位数×一位数<br>
+                        除法：两位数÷一位数
+                    </div>
                 </div>
             </div>
             <div style="margin-top: 16px;">
@@ -643,24 +643,21 @@
         };
 
         function getSettings() {
-            const difficulty = document.getElementById('difficulty').value;
             const totalCount = parseInt(document.getElementById('total-count').value);
             const timeLimit = parseInt(document.getElementById('time-limit').value);
             const ops = [];
             document.querySelectorAll('.checkbox-group input:checked').forEach(cb => {
                 ops.push(cb.value);
             });
-            return { difficulty, totalCount, timeLimit, ops: ops.length ? ops : ['+'] };
+            return { totalCount, timeLimit, ops: ops.length ? ops : ['+'] };
         }
 
-        function generateNumber(difficulty) {
-            if (difficulty === 'mixed') {
-                const d = Math.floor(Math.random() * 3) + 2;
-                return generateNumber(d);
-            }
-            const min = Math.pow(10, difficulty - 1);
-            const max = Math.pow(10, difficulty) - 1;
-            return Math.floor(Math.random() * (max - min + 1)) + min;
+        function generateTwoDigit() {
+            return Math.floor(Math.random() * 90) + 10;
+        }
+
+        function generateOneDigit() {
+            return Math.floor(Math.random() * 8) + 2;
         }
 
         function generateQuestion(ops, difficulty, isTimesTable = false) {
@@ -675,40 +672,24 @@
 
             switch (op) {
                 case '+':
-                    num1 = generateNumber(difficulty);
-                    num2 = generateNumber(difficulty);
+                    num1 = generateTwoDigit();
+                    num2 = generateTwoDigit();
                     answer = num1 + num2;
                     break;
                 case '-':
-                    num1 = generateNumber(difficulty);
-                    num2 = generateNumber(difficulty);
+                    num1 = generateTwoDigit();
+                    num2 = generateTwoDigit();
                     if (num2 > num1) [num1, num2] = [num2, num1];
                     answer = num1 - num2;
                     break;
                 case '×':
-                    if (difficulty === '2') {
-                        num1 = Math.floor(Math.random() * 90) + 10;
-                        num2 = Math.floor(Math.random() * 9) + 2;
-                    } else if (difficulty === '3') {
-                        num1 = Math.floor(Math.random() * 900) + 100;
-                        num2 = Math.floor(Math.random() * 9) + 2;
-                    } else {
-                        num1 = Math.floor(Math.random() * 9000) + 1000;
-                        num2 = Math.floor(Math.random() * 9) + 2;
-                    }
+                    num1 = generateTwoDigit();
+                    num2 = generateOneDigit();
                     answer = num1 * num2;
                     break;
                 case '÷':
-                    if (difficulty === '2') {
-                        num2 = Math.floor(Math.random() * 9) + 2;
-                        answer = Math.floor(Math.random() * 90) + 10;
-                    } else if (difficulty === '3') {
-                        num2 = Math.floor(Math.random() * 9) + 2;
-                        answer = Math.floor(Math.random() * 900) + 100;
-                    } else {
-                        num2 = Math.floor(Math.random() * 9) + 2;
-                        answer = Math.floor(Math.random() * 9000) + 1000;
-                    }
+                    num2 = generateOneDigit();
+                    answer = generateTwoDigit();
                     num1 = num2 * answer;
                     break;
             }
@@ -727,7 +708,7 @@
 
             const total = count || settings.totalCount;
             for (let i = 0; i < total; i++) {
-                state.questions.push(generateQuestion(settings.ops, settings.difficulty));
+                state.questions.push(generateQuestion(settings.ops));
             }
 
             document.getElementById('settings-card').classList.add('hidden');
@@ -773,7 +754,7 @@
 
             const total = settings.totalCount;
             for (let i = 0; i < total; i++) {
-                state.questions.push(generateQuestion(['×'], 'mixed', true));
+                state.questions.push(generateQuestion(['×'], null, true));
             }
 
             document.getElementById('settings-card').classList.add('hidden');
