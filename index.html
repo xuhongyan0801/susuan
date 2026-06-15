@@ -452,6 +452,59 @@
             display: none !important;
         }
 
+        .options-area {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            padding: 16px;
+            font-size: 1.2em;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #f1f8e9;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .option-btn.correct-answer {
+            border-color: var(--correct);
+            background: #e8f5e9;
+            color: var(--correct);
+        }
+
+        .option-btn.wrong-answer {
+            border-color: var(--wrong);
+            background: #ffebee;
+            color: var(--wrong);
+        }
+
+        .difficulty-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .difficulty-tag.easy { background: #e8f5e9; color: var(--correct); }
+        .difficulty-tag.medium { background: #fff3e0; color: #ff9800; }
+        .difficulty-tag.hard { background: #ffebee; color: var(--wrong); }
+
         @media (max-width: 600px) {
             .container {
                 padding: 12px;
@@ -515,23 +568,28 @@
                         <option value="30">30秒/题</option>
                     </select>
                 </div>
-                <div class="setting-item">
-                    <label>出题规则</label>
-                    <div style="padding: 10px; background: #f5f5f5; border-radius: 8px; font-size: 0.85em; color: var(--text);">
-                        加法：两位数＋两位数<br>
-                        减法：两位数－两位数<br>
-                        乘法：两位数×一位数<br>
-                        除法：两位数÷一位数
-                    </div>
+            </div>
+            <div style="margin-top: 16px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 0.9em; color: var(--text);">PDF题型选择</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" value="2d_addsub" checked> 两位数加减 <span class="difficulty-tag easy">简单</span></label>
+                    <label><input type="checkbox" value="2d_mul" checked> 两位数×一位数 <span class="difficulty-tag easy">简单</span></label>
+                    <label><input type="checkbox" value="3d_addsub"> 三位数加减 <span class="difficulty-tag medium">中等</span></label>
+                    <label><input type="checkbox" value="div_2d"> 多位数÷两位数 <span class="difficulty-tag medium">中等</span></label>
+                    <label><input type="checkbox" value="div_3d"> 多位数÷三位数 <span class="difficulty-tag hard">困难</span></label>
+                    <label><input type="checkbox" value="div_4d_fill"> 四位数除法(填空) <span class="difficulty-tag hard">困难</span></label>
+                    <label><input type="checkbox" value="div_4d_choice"> 四位数除法(选择) <span class="difficulty-tag hard">困难</span></label>
                 </div>
             </div>
             <div style="margin-top: 16px;">
-                <label style="display: block; margin-bottom: 8px; font-size: 0.9em; color: var(--text);">运算类型</label>
-                <div class="checkbox-group">
-                    <label><input type="checkbox" value="+" checked> 加法(＋)</label>
-                    <label><input type="checkbox" value="-" checked> 减法(－)</label>
-                    <label><input type="checkbox" value="×" checked> 乘法(×)</label>
-                    <label><input type="checkbox" value="÷" checked> 除法(÷)</label>
+                <label style="display: block; margin-bottom: 8px; font-size: 0.9em; color: var(--text);">出题规则说明</label>
+                <div style="padding: 12px; background: #f5f5f5; border-radius: 8px; font-size: 0.85em; color: var(--text); line-height: 1.8;">
+                    • 两位数加减：10-99 ± 10-99<br>
+                    • 两位数×一位数：10-99 × 2-9<br>
+                    • 三位数加减：100-999 ± 100-999<br>
+                    • 多位数÷两位数：五位数÷两位数（取商首位）<br>
+                    • 多位数÷三位数：五位数÷三位数（取商前两位）<br>
+                    • 四位数除法：四位数÷四位数（估算）
                 </div>
             </div>
             <div class="btn-group">
@@ -550,10 +608,11 @@
                 <span class="quiz-timer" id="quiz-timer">15.0秒</span>
             </div>
             <div class="question" id="question">342 + 789 = ?</div>
-            <div class="input-area">
+            <div class="input-area" id="input-area">
                 <input type="number" id="answer-input" placeholder="输入答案" autocomplete="off">
                 <button class="btn btn-primary" id="submit-btn" onclick="submitAnswer()">提交</button>
             </div>
+            <div class="options-area hidden" id="options-area"></div>
             <div class="feedback" id="feedback"></div>
             <div class="live-stats">
                 <div class="stat-item">
@@ -645,11 +704,11 @@
         function getSettings() {
             const totalCount = parseInt(document.getElementById('total-count').value);
             const timeLimit = parseInt(document.getElementById('time-limit').value);
-            const ops = [];
+            const types = [];
             document.querySelectorAll('.checkbox-group input:checked').forEach(cb => {
-                ops.push(cb.value);
+                types.push(cb.value);
             });
-            return { totalCount, timeLimit, ops: ops.length ? ops : ['+'] };
+            return { totalCount, timeLimit, types: types.length ? types : ['2d_addsub'] };
         }
 
         function generateTwoDigit() {
@@ -660,40 +719,93 @@
             return Math.floor(Math.random() * 8) + 2;
         }
 
-        function generateQuestion(ops, difficulty, isTimesTable = false) {
-            if (isTimesTable) {
-                const a = Math.floor(Math.random() * 12) + 1;
-                const b = Math.floor(Math.random() * 12) + 1;
-                return { num1: a, num2: b, op: '×', answer: a * b };
-            }
+        function generateThreeDigit() {
+            return Math.floor(Math.random() * 900) + 100;
+        }
 
-            const op = ops[Math.floor(Math.random() * ops.length)];
-            let num1, num2, answer;
+        function generateFiveDigit() {
+            return Math.floor(Math.random() * 90000) + 10000;
+        }
 
-            switch (op) {
-                case '+':
+        function generateQuestion(type) {
+            let num1, num2, op, answer, isChoice = false, options = [], quotientType = null;
+
+            switch (type) {
+                case '2d_addsub':
+                    op = Math.random() < 0.5 ? '+' : '-';
                     num1 = generateTwoDigit();
                     num2 = generateTwoDigit();
-                    answer = num1 + num2;
+                    if (op === '-' && num2 > num1) [num1, num2] = [num2, num1];
+                    answer = op === '+' ? num1 + num2 : num1 - num2;
                     break;
-                case '-':
-                    num1 = generateTwoDigit();
-                    num2 = generateTwoDigit();
-                    if (num2 > num1) [num1, num2] = [num2, num1];
-                    answer = num1 - num2;
-                    break;
-                case '×':
+
+                case '2d_mul':
                     num1 = generateTwoDigit();
                     num2 = generateOneDigit();
+                    op = '×';
                     answer = num1 * num2;
                     break;
-                case '÷':
-                    num2 = generateOneDigit();
-                    answer = generateTwoDigit();
+
+                case '3d_addsub':
+                    op = Math.random() < 0.5 ? '+' : '-';
+                    num1 = generateThreeDigit();
+                    num2 = generateThreeDigit();
+                    if (op === '-' && num2 > num1) [num1, num2] = [num2, num1];
+                    answer = op === '+' ? num1 + num2 : num1 - num2;
+                    break;
+
+                case 'div_2d':
+                    num2 = generateTwoDigit();
+                    answer = generateFiveDigit();
                     num1 = num2 * answer;
+                    op = '÷';
+                    quotientType = '首位';
+                    answer = Math.floor(num1 / num2 / 100) * 100;
+                    break;
+
+                case 'div_3d':
+                    num2 = generateThreeDigit();
+                    answer = generateFiveDigit();
+                    num1 = num2 * answer;
+                    op = '÷';
+                    quotientType = '前两位';
+                    answer = Math.floor(num1 / num2 / 10) * 10;
+                    break;
+
+                case 'div_4d_fill':
+                    num1 = Math.floor(Math.random() * 9000) + 1000;
+                    num2 = Math.floor(Math.random() * 9000) + 1000;
+                    op = '÷';
+                    answer = parseFloat((num1 / num2).toFixed(2));
+                    break;
+
+                case 'div_4d_choice':
+                    num1 = Math.floor(Math.random() * 9000) + 1000;
+                    num2 = Math.floor(Math.random() * 9000) + 1000;
+                    op = '÷';
+                    const correctAnswer = num1 / num2;
+                    answer = parseFloat(correctAnswer.toFixed(2));
+                    options = generateChoiceOptions(correctAnswer);
+                    isChoice = true;
                     break;
             }
-            return { num1, num2, op, answer };
+
+            return { num1, num2, op, answer, type, isChoice, options, quotientType };
+        }
+
+        function generateChoiceOptions(correctAnswer) {
+            const options = [correctAnswer];
+            const offsets = [-0.3, -0.15, -0.08, 0.08, 0.15, 0.3];
+            
+            while (options.length < 4) {
+                const offset = offsets[Math.floor(Math.random() * offsets.length)];
+                const newOption = parseFloat((correctAnswer + offset).toFixed(2));
+                if (newOption > 0 && !options.includes(newOption)) {
+                    options.push(newOption);
+                }
+            }
+            
+            return options.sort(() => Math.random() - 0.5);
         }
 
         function startQuiz(count = null) {
@@ -708,7 +820,8 @@
 
             const total = count || settings.totalCount;
             for (let i = 0; i < total; i++) {
-                state.questions.push(generateQuestion(settings.ops));
+                const type = settings.types[Math.floor(Math.random() * settings.types.length)];
+                state.questions.push(generateQuestion(type));
             }
 
             document.getElementById('settings-card').classList.add('hidden');
@@ -743,18 +856,28 @@
         }
 
         function startTimesTable() {
-            const settings = getSettings();
             state.mode = 'timestable';
-            state.timeLimit = settings.timeLimit;
+            state.timeLimit = parseInt(document.getElementById('time-limit').value);
             state.questions = [];
             state.current = 0;
             state.correct = 0;
             state.wrong = 0;
             state.times = [];
 
-            const total = settings.totalCount;
+            const total = parseInt(document.getElementById('total-count').value);
             for (let i = 0; i < total; i++) {
-                state.questions.push(generateQuestion(['×'], null, true));
+                const a = Math.floor(Math.random() * 12) + 1;
+                const b = Math.floor(Math.random() * 12) + 1;
+                state.questions.push({
+                    num1: a,
+                    num2: b,
+                    op: '×',
+                    answer: a * b,
+                    type: 'timestable',
+                    isChoice: false,
+                    options: [],
+                    quotientType: null
+                });
             }
 
             document.getElementById('settings-card').classList.add('hidden');
@@ -774,7 +897,11 @@
                 num1: w.num1,
                 num2: w.num2,
                 op: w.op,
-                answer: w.answer
+                answer: w.answer,
+                type: w.type || 'normal',
+                isChoice: false,
+                options: [],
+                quotientType: w.quotientType
             }));
             state.current = 0;
             state.correct = 0;
@@ -796,10 +923,30 @@
             const q = state.questions[state.current];
             const total = state.mode === 'countdown' ? '∞' : state.questions.length;
             document.getElementById('quiz-progress').textContent = `第 ${state.current + 1}/${total} 题`;
-            document.getElementById('question').textContent = `${q.num1} ${q.op} ${q.num2} = ?`;
+            
+            let questionText = `${q.num1} ${q.op} ${q.num2} = ?`;
+            if (q.quotientType) {
+                questionText = `${q.num1} ${q.op} ${q.num2} = ?（取商${q.quotientType}）`;
+            }
+            document.getElementById('question').textContent = questionText;
+            
             document.getElementById('answer-input').value = '';
             document.getElementById('feedback').classList.remove('show', 'correct', 'wrong');
-            document.getElementById('answer-input').focus();
+            
+            const inputArea = document.getElementById('input-area');
+            const optionsArea = document.getElementById('options-area');
+            
+            if (q.isChoice) {
+                inputArea.classList.add('hidden');
+                optionsArea.classList.remove('hidden');
+                optionsArea.innerHTML = q.options.map(opt => 
+                    `<button class="option-btn" onclick="selectOption(this, ${opt})">${opt}</button>`
+                ).join('');
+            } else {
+                inputArea.classList.remove('hidden');
+                optionsArea.classList.add('hidden');
+                document.getElementById('answer-input').focus();
+            }
 
             state.questionStart = Date.now();
             if (state.timeLimit > 0) {
@@ -811,6 +958,39 @@
             }
 
             updateStats();
+        }
+
+        function selectOption(btn, value) {
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            clearInterval(state.timerInterval);
+            const timeUsed = (Date.now() - state.questionStart) / 1000;
+            const q = state.questions[state.current];
+            const isCorrect = Math.abs(value - q.answer) < 0.01;
+
+            if (isCorrect) {
+                state.correct++;
+                btn.classList.add('correct-answer');
+            } else {
+                state.wrong++;
+                saveWrongQuestion(q);
+                btn.classList.add('wrong-answer');
+                document.querySelectorAll('.option-btn').forEach(b => {
+                    if (Math.abs(parseFloat(b.textContent) - q.answer) < 0.01) {
+                        b.classList.add('correct-answer');
+                    }
+                });
+            }
+
+            state.times.push(timeUsed);
+            showFeedback(isCorrect, q.answer);
+            updateStats();
+
+            setTimeout(() => {
+                state.current++;
+                showQuestion();
+            }, 1500);
         }
 
         function startTimer() {
@@ -853,13 +1033,19 @@
             if (state.isPaused) return;
 
             const input = document.getElementById('answer-input');
-            const userAnswer = parseInt(input.value);
+            const userAnswer = parseFloat(input.value);
             if (isNaN(userAnswer)) return;
 
             clearInterval(state.timerInterval);
             const timeUsed = (Date.now() - state.questionStart) / 1000;
             const q = state.questions[state.current];
-            const isCorrect = userAnswer === q.answer;
+            
+            let isCorrect = false;
+            if (q.type === 'div_4d_fill') {
+                isCorrect = Math.abs(userAnswer - q.answer) < 0.01;
+            } else {
+                isCorrect = userAnswer === q.answer;
+            }
 
             if (isCorrect) {
                 state.correct++;
@@ -884,7 +1070,8 @@
             if (correct) {
                 feedback.textContent = '✓ 正确！太棒了！';
             } else {
-                feedback.textContent = `✗ 错误！正确答案是 ${correctAnswer}`;
+                const displayAnswer = Number.isInteger(correctAnswer) ? correctAnswer : correctAnswer.toFixed(2);
+                feedback.textContent = `✗ 错误！正确答案是 ${displayAnswer}`;
             }
         }
 
@@ -908,7 +1095,15 @@
             let wrongs = JSON.parse(localStorage.getItem('wrongQuestions') || '[]');
             const exists = wrongs.some(w => w.num1 === q.num1 && w.num2 === q.num2 && w.op === q.op);
             if (!exists) {
-                wrongs.push({ num1: q.num1, num2: q.num2, op: q.op, answer: q.answer, wrongCount: 1 });
+                wrongs.push({ 
+                    num1: q.num1, 
+                    num2: q.num2, 
+                    op: q.op, 
+                    answer: q.answer, 
+                    type: q.type,
+                    quotientType: q.quotientType,
+                    wrongCount: 1 
+                });
             } else {
                 const idx = wrongs.findIndex(w => w.num1 === q.num1 && w.num2 === q.num2 && w.op === q.op);
                 wrongs[idx].wrongCount++;
@@ -1007,7 +1202,12 @@
 
             let html = '<table class="history-table"><thead><tr><th>日期</th><th>题数</th><th>正确率</th><th>平均用时</th><th>模式</th></tr></thead><tbody>';
             history.forEach(h => {
-                const modeText = { normal: '普通', countdown: '倒计时', timestable: '倍数', wrong: '错题' }[h.mode] || '普通';
+                const modeText = { 
+                    normal: 'PDF练习', 
+                    countdown: '倒计时', 
+                    timestable: '倍数', 
+                    wrong: '错题' 
+                }[h.mode] || 'PDF练习';
                 html += `<tr><td>${h.date}</td><td>${h.total}</td><td>${h.accuracy}%</td><td>${h.avgTime}秒</td><td>${modeText}</td></tr>`;
             });
             html += '</tbody></table>';
