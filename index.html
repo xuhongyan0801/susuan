@@ -756,20 +756,27 @@
 
                 case 'div_2d':
                     num2 = generateTwoDigit();
-                    answer = generateFiveDigit();
-                    num1 = num2 * answer;
+                    const tempAnswer2d = generateFiveDigit();
+                    num1 = num2 * tempAnswer2d;
                     op = '÷';
                     quotientType = '首位';
-                    answer = Math.floor(num1 / num2 / 100) * 100;
+                    const quotient2d = Math.floor(num1 / num2);
+                    const quotientStr2d = quotient2d.toString();
+                    const firstDigit2d = parseInt(quotientStr2d[0]);
+                    answer = firstDigit2d * Math.pow(10, quotientStr2d.length - 1);
                     break;
 
                 case 'div_3d':
                     num2 = generateThreeDigit();
-                    answer = generateFiveDigit();
-                    num1 = num2 * answer;
+                    const tempAnswer3d = generateFiveDigit();
+                    num1 = num2 * tempAnswer3d;
                     op = '÷';
                     quotientType = '前两位';
-                    answer = Math.floor(num1 / num2 / 10) * 10;
+                    const quotient3d = Math.floor(num1 / num2);
+                    const quotientStr3d = quotient3d.toString();
+                    const firstTwoDigits3d = parseInt(quotientStr3d.substring(0, 2));
+                    const power3d = quotientStr3d.length - 2;
+                    answer = firstTwoDigits3d * Math.pow(10, Math.max(0, power3d));
                     break;
 
                 case 'div_4d_fill':
@@ -794,13 +801,13 @@
         }
 
         function generateChoiceOptions(correctAnswer) {
-            const options = [correctAnswer];
+            const options = [parseFloat(correctAnswer.toFixed(2))];
             const offsets = [-0.3, -0.15, -0.08, 0.08, 0.15, 0.3];
             
             while (options.length < 4) {
                 const offset = offsets[Math.floor(Math.random() * offsets.length)];
                 const newOption = parseFloat((correctAnswer + offset).toFixed(2));
-                if (newOption > 0 && !options.includes(newOption)) {
+                if (newOption > 0 && !options.some(o => Math.abs(o - newOption) < 0.001)) {
                     options.push(newOption);
                 }
             }
