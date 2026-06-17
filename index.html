@@ -12,216 +12,983 @@
         }
 
         :root {
-            --primary: #4caf50;
-            --primary-dark: #388e3c;
-            --primary-light: #81c784;
-            --bg: #e8f5e9;
-            --bg-card: #ffffff;
-            --text: #2e7d32;
-            --text-dark: #1b5e20;
-            --border: #a5d6a7;
-            --correct: #4caf50;
-            --wrong: #f44336;
-            --shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+            --ink: #1f3a2e;
+            --ink-soft: #526456;
+            --accent: #b55d3d;
+            --accent-deep: #914327;
+            --paper: #f6f1e8;
+            --paper-strong: #efe3d2;
+            --panel: rgba(255, 252, 246, 0.86);
+            --panel-solid: #fffaf2;
+            --line: rgba(31, 58, 46, 0.14);
+            --line-strong: rgba(31, 58, 46, 0.28);
+            --correct: #2f6b4f;
+            --wrong: #b74134;
+            --warn: #c2872c;
+            --shadow: 0 24px 60px rgba(61, 48, 30, 0.12);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text-dark);
+            font-family: "Georgia", "STSong", "Songti SC", serif;
+            background:
+                radial-gradient(circle at top left, rgba(217, 195, 160, 0.45), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(181, 93, 61, 0.18), transparent 22%),
+                linear-gradient(180deg, #f8f3eb 0%, #f3ece0 100%);
+            color: var(--ink);
             min-height: 100vh;
             line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            inset: 24px auto auto 24px;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            transform: rotate(-12deg);
+        }
+
+        body::after {
+            inset: auto 32px 24px auto;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(181, 93, 61, 0.14);
+            transform: rotate(14deg);
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
         }
 
         .container {
-            max-width: 800px;
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 32px 20px 48px;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 30px;
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+            gap: 20px;
+            align-items: stretch;
+            margin-bottom: 22px;
         }
 
-        header h1 {
-            font-size: 2.2em;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-        }
-
-        .nav-btns {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .nav-btns button {
-            padding: 8px 16px;
-            border: 2px solid var(--primary);
-            background: transparent;
-            color: var(--primary);
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9em;
-            transition: all 0.3s;
-        }
-
-        .nav-btns button:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 20px;
+        .hero-main,
+        .hero-panel,
+        .card,
+        .modal-content {
+            background: var(--panel);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--line);
             box-shadow: var(--shadow);
         }
 
-        .card h2 {
-            font-size: 1.2em;
-            color: var(--primary-dark);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .hero-main,
+        .hero-panel {
+            border-radius: 28px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .settings-grid {
+        .hero-main::after {
+            content: "";
+            position: absolute;
+            inset: auto -40px -42px auto;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(181, 93, 61, 0.18), transparent 68%);
+        }
+
+        .eyebrow,
+        .section-tag,
+        .panel-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .eyebrow::before,
+        .section-tag::before,
+        .panel-label::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 5vw, 4.5rem);
+            line-height: 0.95;
+            margin: 18px 0 16px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-subtitle,
+        .card-intro,
+        .hero-panel p,
+        .setting-item label,
+        .stat-label,
+        .result-stat .label,
+        .empty-state {
+            color: var(--ink-soft);
+        }
+
+        .hero-subtitle {
+            max-width: 34rem;
+            font-size: 1.02rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .hero-meta span {
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 250, 242, 0.72);
+            font-size: 0.9rem;
+        }
+
+        .hero-panel {
+            background:
+                linear-gradient(160deg, rgba(217, 195, 160, 0.14), rgba(255, 250, 242, 0.74)),
+                var(--panel);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hero-panel h2 {
+            margin: 14px 0 14px;
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .progress-panel {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 16px;
         }
 
-        .setting-item label {
-            display: block;
-            font-size: 0.85em;
-            color: var(--text);
-            margin-bottom: 6px;
-        }
-
-        .setting-item select, .setting-item input {
-            width: 100%;
-            padding: 10px 12px;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-size: 1em;
-            background: white;
-            color: var(--text-dark);
-        }
-
-        .checkbox-group {
-            display: flex;
+        .progress-kpis {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
+        }
+
+        .progress-kpi {
+            padding: 14px;
+            border-radius: 18px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background: rgba(255, 250, 242, 0.7);
+        }
+
+        .progress-kpi-value {
+            font-size: 1.55rem;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .progress-kpi-label {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+        }
+
+        .progress-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .progress-item {
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+        }
+
+        .progress-item-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-item-title {
+            font-size: 0.96rem;
+            color: var(--ink);
+        }
+
+        .progress-item-value,
+        .progress-item-note {
+            color: var(--ink-soft);
+            font-size: 0.84rem;
+        }
+
+        .progress-track {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(31, 58, 46, 0.08);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, rgba(181, 93, 61, 0.82), rgba(143, 67, 39, 0.92));
+        }
+
+        .progress-item-note {
+            margin-top: 8px;
+        }
+
+        .reward-board {
+            margin-bottom: 20px;
+        }
+
+        .reward-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .reward-stat {
+            padding: 18px 16px;
+            border-radius: 20px;
+            background: rgba(255, 250, 242, 0.7);
+            border: 1px solid rgba(31, 58, 46, 0.08);
+        }
+
+        .reward-stat-value {
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .reward-stat-label {
+            margin-top: 8px;
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+        }
+
+        .reward-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .reward-progress-card,
+        .reward-rules-card,
+        .reward-session {
+            padding: 20px;
+            border-radius: 22px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background: rgba(255, 250, 242, 0.7);
+        }
+
+        .reward-progress-card h3,
+        .reward-rules-card h3,
+        .reward-session h4 {
+            font-size: 1rem;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .reward-progress-card p,
+        .reward-rules-card li,
+        .reward-session li,
+        .reward-milestone,
+        .reward-note {
+            color: var(--ink-soft);
+        }
+
+        .reward-progress-track {
+            margin-top: 14px;
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(31, 58, 46, 0.08);
+            overflow: hidden;
+        }
+
+        .reward-progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, rgba(181, 93, 61, 0.82), rgba(143, 67, 39, 0.92));
+        }
+
+        .reward-note {
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .reward-rules-card ul,
+        .reward-session ul {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .reward-rules-card li,
+        .reward-session li {
+            padding-top: 8px;
+            border-top: 1px solid rgba(31, 58, 46, 0.08);
+            font-size: 0.92rem;
+        }
+
+        .reward-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(181, 93, 61, 0.12);
+            color: var(--accent-deep);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .reward-milestone {
+            margin-top: 14px;
+            font-size: 0.9rem;
+        }
+
+        .quote-card {
+            margin-bottom: 20px;
+            padding: 26px 28px;
+            border-radius: 28px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background:
+                radial-gradient(circle at top right, rgba(181, 93, 61, 0.12), transparent 30%),
+                rgba(255, 250, 242, 0.76);
+            box-shadow: var(--shadow);
+        }
+
+        .quote-card-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px;
             flex-wrap: wrap;
         }
 
-        .checkbox-group label {
+        .quote-card h3 {
+            font-size: 0.86rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .quote-text {
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            line-height: 1.45;
+            color: var(--ink);
+            max-width: 18ch;
+        }
+
+        .quote-footer {
+            margin-top: 18px;
             display: flex;
+            justify-content: space-between;
+            gap: 12px;
             align-items: center;
-            gap: 6px;
-            cursor: pointer;
+            flex-wrap: wrap;
         }
 
-        .checkbox-group input[type="checkbox"] {
-            width: auto;
-            accent-color: var(--primary);
+        .quote-author,
+        .quote-note {
+            color: var(--ink-soft);
         }
 
-        .btn-group {
+        .quote-author {
+            font-size: 0.96rem;
+        }
+
+        .quote-note {
+            font-size: 0.84rem;
+        }
+
+        .file-solver-modal .modal-content {
+            max-width: 980px;
+        }
+
+        .file-dropzone {
+            border: 1.5px dashed rgba(181, 93, 61, 0.42);
+            border-radius: 24px;
+            padding: 24px;
+            background: rgba(255, 250, 242, 0.76);
+            text-align: center;
+            transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+        }
+
+        .file-dropzone.dragover {
+            background: rgba(239, 227, 210, 0.72);
+            border-color: rgba(143, 67, 39, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .file-dropzone h3 {
+            font-size: 1.1rem;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .file-dropzone p,
+        .file-solver-note,
+        .file-solver-status,
+        .file-solver-summary-label {
+            color: var(--ink-soft);
+        }
+
+        .file-solver-actions {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
             margin-top: 16px;
         }
 
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: all 0.3s;
+        .file-solver-status {
+            margin-top: 14px;
+            min-height: 1.6em;
+            font-size: 0.92rem;
         }
 
-        .btn-primary {
-            background: var(--primary);
-            color: white;
+        .inline-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
-        .btn-primary:hover {
-            background: var(--primary-dark);
+        .inline-form input {
+            flex: 1;
+            min-width: 220px;
+            border: 1px solid rgba(31, 58, 46, 0.14);
+            border-radius: 14px;
+            padding: 10px 12px;
+            background: rgba(255, 252, 246, 0.92);
+            color: var(--ink);
         }
 
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
+        .file-solver-shell {
+            display: grid;
+            gap: 18px;
         }
 
-        .btn-secondary:hover {
-            background: var(--primary);
-            color: white;
+        .file-solver-summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
         }
 
-        .btn-danger {
-            background: #ffebee;
+        .file-solver-summary-item {
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background: rgba(255, 250, 242, 0.7);
+        }
+
+        .file-solver-summary-value {
+            font-size: 1.5rem;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .file-solver-summary-label {
+            margin-top: 8px;
+            font-size: 0.82rem;
+        }
+
+        .file-solver-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-solver-results {
+            border-radius: 22px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background: rgba(255, 250, 242, 0.7);
+            overflow: hidden;
+        }
+
+        .file-solver-table-wrap {
+            overflow-x: auto;
+        }
+
+        .file-solver-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        .file-solver-table th,
+        .file-solver-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(31, 58, 46, 0.08);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .file-solver-table th {
+            background: rgba(217, 195, 160, 0.24);
+            color: var(--ink);
+            font-size: 0.88rem;
+        }
+
+        .file-solver-table input,
+        .file-solver-table textarea {
+            width: 100%;
+            border: 1px solid rgba(31, 58, 46, 0.14);
+            border-radius: 14px;
+            padding: 10px 12px;
+            background: rgba(255, 252, 246, 0.92);
+            color: var(--ink);
+        }
+
+        .file-solver-table textarea {
+            resize: vertical;
+            min-height: 56px;
+        }
+
+        .file-solver-source {
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+        }
+
+        .file-solver-empty {
+            padding: 34px 20px;
+            text-align: center;
+            color: var(--ink-soft);
+        }
+
+        .file-solver-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(31, 58, 46, 0.08);
+            color: var(--ink-soft);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .file-solver-tag.success {
+            background: rgba(47, 107, 79, 0.12);
+            color: var(--correct);
+        }
+
+        .file-solver-tag.warning {
+            background: rgba(194, 135, 44, 0.12);
+            color: var(--warn);
+        }
+
+        .file-solver-tag.error {
+            background: rgba(183, 65, 52, 0.1);
             color: var(--wrong);
         }
 
+        .saved-sets-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .saved-set-card {
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background: rgba(255, 250, 242, 0.72);
+        }
+
+        .saved-set-head,
+        .saved-set-meta,
+        .saved-set-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .saved-set-head {
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .saved-set-title {
+            font-size: 1.05rem;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .saved-set-rename {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .saved-set-rename input {
+            flex: 1;
+            min-width: 220px;
+            border: 1px solid rgba(31, 58, 46, 0.14);
+            border-radius: 14px;
+            padding: 10px 12px;
+            background: rgba(255, 252, 246, 0.92);
+            color: var(--ink);
+        }
+
+        .saved-set-meta {
+            margin-bottom: 12px;
+            color: var(--ink-soft);
+            font-size: 0.88rem;
+        }
+
+        .nav-btns {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--line-strong);
+            background: rgba(255, 250, 242, 0.72);
+            color: var(--ink);
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: transform 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(217, 195, 160, 0.26);
+            border-color: rgba(181, 93, 61, 0.4);
+        }
+
+        .card {
+            border-radius: 28px;
+            padding: 28px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 90px;
+            height: 90px;
+            border-top: 1px solid rgba(181, 93, 61, 0.18);
+            border-right: 1px solid rgba(181, 93, 61, 0.18);
+            border-radius: 0 22px 0 0;
+            pointer-events: none;
+        }
+
+        .card-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+            gap: 18px;
+            align-items: end;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            line-height: 1.05;
+            margin-top: 12px;
+            color: var(--ink);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .setting-item label {
+            display: block;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .setting-item select,
+        .setting-item input,
+        #answer-input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--line-strong);
+            border-radius: 16px;
+            background: rgba(255, 252, 246, 0.9);
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+        }
+
+        .setting-item select:focus,
+        .setting-item input:focus,
+        #answer-input:focus {
+            border-color: rgba(181, 93, 61, 0.52);
+            box-shadow: 0 0 0 4px rgba(181, 93, 61, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .setting-block {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+        }
+
+        .setting-block-title {
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .choice-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: rgba(255, 250, 242, 0.76);
+            cursor: pointer;
+        }
+
+        .choice-chip span:first-of-type {
+            flex: 1;
+        }
+
+        .choice-chip input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--accent);
+        }
+
+        .rules-note {
+            display: grid;
+            gap: 8px;
+            padding: 18px;
+            background: rgba(239, 227, 210, 0.46);
+            border-radius: 20px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .tip-card {
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            background: rgba(255, 250, 242, 0.74);
+            transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, opacity 0.24s ease;
+        }
+
+        .tip-card.active {
+            border-color: rgba(181, 93, 61, 0.34);
+            background: rgba(239, 227, 210, 0.72);
+            transform: translateY(-2px);
+        }
+
+        .tip-card.inactive {
+            opacity: 0.58;
+        }
+
+        .tip-badge {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(31, 58, 46, 0.08);
+            color: var(--ink-soft);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .tip-card h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .tip-card p {
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .tip-card strong {
+            color: var(--accent-deep);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            margin-top: 16px;
+        }
+
+        .btn-group.tight {
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 13px 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, color 0.24s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: #fff7ef;
+            box-shadow: 0 12px 26px rgba(31, 58, 46, 0.18);
+        }
+
+        .btn-primary:hover {
+            background: #173127;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 250, 242, 0.74);
+            color: var(--ink);
+            border-color: var(--line-strong);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(217, 195, 160, 0.24);
+        }
+
+        .btn-danger {
+            background: rgba(183, 65, 52, 0.08);
+            color: var(--wrong);
+            border-color: rgba(183, 65, 52, 0.18);
+        }
+
         .btn-danger:hover {
-            background: var(--wrong);
-            color: white;
+            background: rgba(183, 65, 52, 0.14);
         }
 
         .quiz-area {
             text-align: center;
         }
 
+        .quiz-card-head {
+            align-items: center;
+        }
+
         .quiz-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            gap: 12px;
             flex-wrap: wrap;
-            gap: 10px;
+        }
+
+        .quiz-progress,
+        .quiz-timer {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 250, 242, 0.74);
         }
 
         .quiz-progress {
-            font-size: 1.1em;
+            font-size: 0.98rem;
             font-weight: 600;
         }
 
         .quiz-timer {
-            font-size: 1.3em;
+            font-size: 1.1rem;
             font-weight: 700;
-            color: var(--primary-dark);
-            padding: 8px 16px;
-            background: var(--bg);
-            border-radius: 8px;
+            color: var(--accent-deep);
         }
 
         .quiz-timer.warning {
             color: var(--wrong);
-            animation: pulse 0.5s infinite;
+            animation: pulse 0.8s infinite;
         }
 
         @keyframes pulse {
-            50% { opacity: 0.7; }
+            50% {
+                opacity: 0.72;
+                transform: scale(0.98);
+            }
         }
 
         .question {
-            font-size: 2.5em;
+            margin: 30px 0 26px;
+            padding: 34px 28px;
+            border-radius: 26px;
+            background:
+                linear-gradient(135deg, rgba(217, 195, 160, 0.22), rgba(255, 250, 242, 0.88)),
+                rgba(255, 252, 246, 0.9);
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            font-size: clamp(2rem, 5vw, 3.8rem);
             font-weight: 700;
-            color: var(--text-dark);
-            margin: 30px 0;
-            padding: 30px;
-            background: var(--bg);
-            border-radius: 12px;
+            letter-spacing: 0.04em;
+            color: var(--ink);
         }
 
         .input-area {
@@ -233,34 +1000,25 @@
         }
 
         #answer-input {
-            width: 200px;
-            padding: 14px 18px;
-            font-size: 1.5em;
+            width: 220px;
             text-align: center;
-            border: 3px solid var(--border);
-            border-radius: 12px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        #answer-input:focus {
-            border-color: var(--primary);
+            font-size: 1.35rem;
+            font-weight: 700;
         }
 
         #submit-btn {
-            padding: 14px 28px;
-            font-size: 1.1em;
+            padding-inline: 28px;
         }
 
         .feedback {
             margin-top: 20px;
             padding: 16px;
-            border-radius: 8px;
-            font-size: 1.1em;
+            border-radius: 18px;
+            font-size: 1.02rem;
             font-weight: 600;
             opacity: 0;
             transform: translateY(-10px);
-            transition: all 0.3s;
+            transition: opacity 0.24s ease, transform 0.24s ease;
         }
 
         .feedback.show {
@@ -269,52 +1027,66 @@
         }
 
         .feedback.correct {
-            background: #e8f5e9;
+            background: rgba(47, 107, 79, 0.1);
             color: var(--correct);
-            border: 2px solid var(--correct);
+            border: 1px solid rgba(47, 107, 79, 0.2);
         }
 
         .feedback.wrong {
-            background: #ffebee;
+            background: rgba(183, 65, 52, 0.08);
             color: var(--wrong);
-            border: 2px solid var(--wrong);
+            border: 1px solid rgba(183, 65, 52, 0.2);
         }
 
         .live-stats {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 20px;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 24px;
         }
 
-        .stat-item {
-            text-align: center;
+        .stat-item,
+        .result-stat {
+            padding: 18px 16px;
+            border-radius: 20px;
+            background: rgba(255, 250, 242, 0.7);
+            border: 1px solid rgba(31, 58, 46, 0.08);
         }
 
-        .stat-value {
-            font-size: 1.5em;
+        .stat-value,
+        .result-stat .value {
+            font-size: 2rem;
             font-weight: 700;
-            color: var(--primary-dark);
+            line-height: 1;
+            color: var(--ink);
         }
 
-        .stat-label {
-            font-size: 0.85em;
-            color: var(--text);
+        .result-stat .value.correct-value {
+            color: var(--correct);
+        }
+
+        .result-stat .value.wrong-value {
+            color: var(--wrong);
+        }
+
+        .stat-label,
+        .result-stat .label {
+            margin-top: 8px;
+            font-size: 0.86rem;
         }
 
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
+            padding: 20px;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            background: rgba(32, 25, 16, 0.36);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
         }
 
         .modal.show {
@@ -322,12 +1094,11 @@
         }
 
         .modal-content {
-            background: white;
-            border-radius: 16px;
-            padding: 24px;
-            max-width: 600px;
+            border-radius: 26px;
+            padding: 26px;
+            max-width: 760px;
             width: 100%;
-            max-height: 80vh;
+            max-height: 84vh;
             overflow-y: auto;
         }
 
@@ -335,117 +1106,167 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            gap: 16px;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--line);
         }
 
         .modal-header h2 {
             margin: 0;
+            font-size: 1.7rem;
         }
 
         .close-btn {
-            background: none;
-            border: none;
-            font-size: 1.5em;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: rgba(255, 250, 242, 0.78);
+            color: var(--ink);
+            font-size: 1.4rem;
             cursor: pointer;
-            color: var(--text);
         }
 
         .result-summary {
             text-align: center;
-            padding: 30px;
-            background: var(--bg);
-            border-radius: 12px;
+            padding: 24px;
+            border-radius: 24px;
+            background: rgba(239, 227, 210, 0.46);
+            border: 1px solid rgba(31, 58, 46, 0.08);
             margin-bottom: 20px;
         }
 
         .result-summary h3 {
-            font-size: 1.8em;
-            color: var(--primary-dark);
-            margin-bottom: 20px;
+            font-size: 2rem;
+            color: var(--ink);
+            margin-bottom: 18px;
         }
 
         .result-stats {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
         }
 
-        .result-stat {
-            padding: 16px;
-            background: white;
-            border-radius: 8px;
+        .reward-session {
+            margin-bottom: 18px;
+            text-align: left;
         }
 
-        .result-stat .value {
-            font-size: 2em;
+        .reward-session-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .reward-session-points {
+            font-size: 1.6rem;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--accent-deep);
         }
 
-        .result-stat .label {
-            font-size: 0.9em;
-            color: var(--text);
-        }
-
-        .history-table, .ranking-table {
+        .history-table,
+        .ranking-table {
             width: 100%;
             border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
         }
 
-        .history-table th, .history-table td,
-        .ranking-table th, .ranking-table td {
-            padding: 12px;
+        .history-table th,
+        .history-table td,
+        .ranking-table th,
+        .ranking-table td {
+            padding: 14px 12px;
             text-align: left;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--line);
         }
 
-        .history-table th, .ranking-table th {
-            background: var(--bg);
-            color: var(--primary-dark);
+        .history-table th,
+        .ranking-table th {
+            background: rgba(217, 195, 160, 0.24);
+            color: var(--ink);
             font-weight: 600;
         }
 
-        .ranking-table tr:nth-child(1) td { background: #fff9c4; }
-        .ranking-table tr:nth-child(2) td { background: #f5f5f5; }
-        .ranking-table tr:nth-child(3) td { background: #ffe0b2; }
+        .ranking-table tr:nth-child(1) td {
+            background: rgba(217, 195, 160, 0.28);
+        }
+
+        .ranking-table tr:nth-child(2) td {
+            background: rgba(217, 195, 160, 0.14);
+        }
+
+        .ranking-table tr:nth-child(3) td {
+            background: rgba(181, 93, 61, 0.08);
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 52px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(31, 58, 46, 0.08);
+            color: var(--ink);
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+        }
 
         .wrong-list {
+            display: grid;
+            gap: 10px;
             max-height: 400px;
             overflow-y: auto;
         }
 
         .wrong-item {
-            padding: 12px;
-            background: var(--bg);
-            border-radius: 8px;
-            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            padding: 14px 16px;
+            background: rgba(255, 250, 242, 0.7);
+            border: 1px solid rgba(31, 58, 46, 0.08);
+            border-radius: 18px;
+        }
+
+        .wrong-item-meta {
+            color: var(--wrong);
+            white-space: nowrap;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px;
-            color: var(--text);
+            padding: 38px 16px;
         }
 
         .tab-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 16px;
         }
 
         .tab-btn {
-            padding: 8px 16px;
-            border: none;
-            background: var(--bg);
-            color: var(--text);
-            border-radius: 8px;
+            padding: 10px 16px;
+            border: 1px solid var(--line);
+            background: rgba(255, 250, 242, 0.7);
+            color: var(--ink-soft);
+            border-radius: 999px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.24s ease;
         }
 
         .tab-btn.active {
-            background: var(--primary);
-            color: white;
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff7ef;
         }
 
         .hidden {
@@ -454,100 +1275,278 @@
 
         .options-area {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
             margin: 20px 0;
         }
 
         .option-btn {
-            padding: 16px;
-            font-size: 1.2em;
-            border: 3px solid var(--border);
-            border-radius: 12px;
-            background: white;
+            padding: 18px 16px;
+            font-size: 1.1rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 18px;
+            background: rgba(255, 250, 242, 0.78);
+            color: var(--ink);
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.24s ease;
         }
 
         .option-btn:hover {
-            border-color: var(--primary);
-            background: #f1f8e9;
+            border-color: rgba(181, 93, 61, 0.42);
+            background: rgba(217, 195, 160, 0.18);
         }
 
         .option-btn.selected {
-            border-color: var(--primary);
-            background: var(--primary);
-            color: white;
+            border-color: var(--ink);
+            background: var(--ink);
+            color: #fff7ef;
         }
 
         .option-btn.correct-answer {
-            border-color: var(--correct);
-            background: #e8f5e9;
+            border-color: rgba(47, 107, 79, 0.2);
+            background: rgba(47, 107, 79, 0.1);
             color: var(--correct);
         }
 
         .option-btn.wrong-answer {
-            border-color: var(--wrong);
-            background: #ffebee;
+            border-color: rgba(183, 65, 52, 0.2);
+            background: rgba(183, 65, 52, 0.08);
             color: var(--wrong);
         }
 
         .difficulty-tag {
             display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.8em;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
             font-weight: 600;
             margin-left: 8px;
         }
 
-        .difficulty-tag.easy { background: #e8f5e9; color: var(--correct); }
-        .difficulty-tag.medium { background: #fff3e0; color: #ff9800; }
-        .difficulty-tag.hard { background: #ffebee; color: var(--wrong); }
+        .difficulty-tag.easy {
+            background: rgba(47, 107, 79, 0.1);
+            color: var(--correct);
+        }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 12px;
-            }
+        .difficulty-tag.medium {
+            background: rgba(194, 135, 44, 0.12);
+            color: var(--warn);
+        }
 
-            header h1 {
-                font-size: 1.6em;
-            }
+        .difficulty-tag.hard {
+            background: rgba(183, 65, 52, 0.1);
+            color: var(--wrong);
+        }
 
-            .question {
-                font-size: 1.8em;
-                padding: 20px;
-            }
-
-            #answer-input {
-                width: 150px;
-                font-size: 1.3em;
-            }
-
-            .result-stats {
+        @media (max-width: 840px) {
+            .hero,
+            .card-head,
+            .reward-layout,
+            .live-stats,
+            .result-stats,
+            .reward-grid,
+            .file-solver-summary,
+            .progress-kpis {
                 grid-template-columns: 1fr;
             }
 
-            .quiz-header {
+            .hero-panel {
+                min-height: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 18px 14px 40px;
+            }
+
+            .hero-main,
+            .hero-panel,
+            .card,
+            .modal-content {
+                padding: 20px;
+                border-radius: 22px;
+            }
+
+            .file-dropzone {
+                padding: 20px 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .question {
+                padding: 24px 18px;
+                font-size: 2rem;
+            }
+
+            .reward-stat-value {
+                font-size: 1.6rem;
+            }
+
+            .quiz-header,
+            .btn-group {
                 justify-content: center;
+            }
+
+            #answer-input {
+                width: 100%;
+            }
+
+            .options-area {
+                grid-template-columns: 1fr;
+            }
+
+            .wrong-item {
+                align-items: flex-start;
+                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>🧮 速算大师</h1>
+        <header class="hero">
+            <div class="hero-main">
+                <p class="eyebrow">Mental Math Workshop</p>
+                <h1>速算大师</h1>
+                <p class="hero-subtitle">把口算练习整理成一张专注的训练台。设置、答题、统计和复盘都在同一页完成，减少干扰，让节奏更稳定。</p>
+                <div class="hero-meta">
+                    <span>单页训练</span>
+                    <span>限时反馈</span>
+                    <span>错题复盘</span>
+                </div>
+            </div>
+            <aside class="hero-panel">
+                <div>
+                    <p class="panel-label">训练视图</p>
+                    <h2>训练进度</h2>
+                    <p>这里显示你今天的训练进展、连胜状态和累计练习量，打开页面就能快速看到当前节奏。</p>
+                </div>
+                <div class="progress-panel">
+                    <div class="progress-kpis">
+                        <div class="progress-kpi">
+                            <div class="progress-kpi-value" id="hero-progress-points">0 分</div>
+                            <div class="progress-kpi-label">累计积分</div>
+                        </div>
+                        <div class="progress-kpi">
+                            <div class="progress-kpi-value" id="hero-progress-streak">0 天</div>
+                            <div class="progress-kpi-label">当前连胜</div>
+                        </div>
+                    </div>
+                    <div class="progress-list">
+                        <div class="progress-item">
+                            <div class="progress-item-head">
+                                <span class="progress-item-title">今日题量进度</span>
+                                <span class="progress-item-value" id="hero-today-progress-value">0 / 30 题</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="hero-today-progress-fill"></div>
+                            </div>
+                            <p class="progress-item-note" id="hero-today-progress-note">今天还没有开始练习。</p>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-item-head">
+                                <span class="progress-item-title">30 天连胜进度</span>
+                                <span class="progress-item-value" id="hero-streak-progress-value">0 / 30 天</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="hero-streak-progress-fill"></div>
+                            </div>
+                            <p class="progress-item-note" id="hero-streak-progress-note">保持每天完成一轮练习即可累计连胜。</p>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-item-head">
+                                <span class="progress-item-title">累计练习进度</span>
+                                <span class="progress-item-value" id="hero-total-progress-value">0 / 500 题</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="hero-total-progress-fill"></div>
+                            </div>
+                            <p class="progress-item-note" id="hero-total-progress-note">历史累计题量越高，复习节奏会更稳定。</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
             <div class="nav-btns">
-                <button onclick="showModal('history')">📋 历史记录</button>
-                <button onclick="showModal('ranking')">🏆 排行榜</button>
-                <button onclick="showModal('wrong')">❌ 错题本</button>
+                <button class="nav-btn" onclick="showModal('history')">历史记录</button>
+                <button class="nav-btn" onclick="showModal('ranking')">排行榜</button>
+                <button class="nav-btn" onclick="showModal('wrong')">错题本</button>
+                <button class="nav-btn" onclick="openFileSolverModal()">文件解题</button>
+                <button class="nav-btn" onclick="showModal('saved-sets')">已保存题库</button>
             </div>
         </header>
 
+        <section class="quote-card" id="quote-card">
+            <div class="quote-card-head">
+                <h3>Daily Quote</h3>
+                <button class="btn btn-secondary" onclick="renderDailyQuote()">换一句</button>
+            </div>
+            <p class="quote-text" id="daily-quote-text">学习从来不是一蹴而就，而是一次次稳定重复后的累积。</p>
+            <div class="quote-footer">
+                <span class="quote-author" id="daily-quote-author">匿名</span>
+                <span class="quote-note">给今天的训练留一点精神支撑</span>
+            </div>
+        </section>
+
+        <section class="card reward-board" id="reward-board">
+            <div class="card-head">
+                <div>
+                    <p class="section-tag">Daily Check-In</p>
+                    <h2>每日打卡与积分</h2>
+                </div>
+                <p class="card-intro">完成任意一轮练习自动记为今日打卡。当天累计每满 10 题奖励 5 分，连胜满 30 天触发一次额外连胜奖励。</p>
+            </div>
+            <div class="reward-grid">
+                <div class="reward-stat">
+                    <div class="reward-stat-value" id="reward-status">未打卡</div>
+                    <div class="reward-stat-label">今日状态</div>
+                </div>
+                <div class="reward-stat">
+                    <div class="reward-stat-value" id="reward-streak">0 天</div>
+                    <div class="reward-stat-label">当前连胜</div>
+                </div>
+                <div class="reward-stat">
+                    <div class="reward-stat-value" id="reward-points">0 分</div>
+                    <div class="reward-stat-label">累计积分</div>
+                </div>
+                <div class="reward-stat">
+                    <div class="reward-stat-value" id="reward-today-count">0 题</div>
+                    <div class="reward-stat-label">今日累计题量</div>
+                </div>
+            </div>
+            <div class="reward-layout">
+                <div class="reward-progress-card">
+                    <span class="reward-badge" id="reward-milestone-badge">30 天目标进行中</span>
+                    <h3>距离下一档奖励</h3>
+                    <p id="reward-progress-text">今天还没有开始练习，完成任意一轮即可自动打卡并获得 5 分。</p>
+                    <div class="reward-progress-track">
+                        <div class="reward-progress-fill" id="reward-progress-fill"></div>
+                    </div>
+                    <p class="reward-note" id="reward-next-bonus">当日每满 10 题自动加 5 分。</p>
+                    <p class="reward-milestone" id="reward-milestone-text">连胜达到 30 天时，将额外获得连胜奖励。</p>
+                </div>
+                <div class="reward-rules-card">
+                    <h3>积分规则</h3>
+                    <ul>
+                        <li>当天第一次完成练习：自动打卡，奖励 5 分。</li>
+                        <li>当天累计题量每满 10 题：奖励 5 分，20 题得 10 分，30 题得 15 分，依次累计。</li>
+                        <li>连胜满 30 天：额外奖励 30 分；继续保持，满 60 天、90 天会再次触发。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <!-- 设置面板 -->
         <div class="card" id="settings-card">
-            <h2>⚙️ 练习设置</h2>
+            <div class="card-head">
+                <div>
+                    <p class="section-tag">Training Setup</p>
+                    <h2>练习设置</h2>
+                </div>
+                <p class="card-intro">先选题量、限时模式和题型，再开始本轮训练。默认布局保持简单，但信息组织更清晰。</p>
+            </div>
             <div class="settings-grid">
                 <div class="setting-item">
                     <label>题目数量</label>
@@ -569,40 +1568,92 @@
                     </select>
                 </div>
             </div>
-            <div style="margin-top: 16px;">
-                <label style="display: block; margin-bottom: 8px; font-size: 0.9em; color: var(--text);">PDF题型选择</label>
+            <div class="setting-block">
+                <p class="setting-block-title">PDF题型选择</p>
                 <div class="checkbox-group">
-                    <label><input type="checkbox" value="2d_addsub" checked> 两位数加减 <span class="difficulty-tag easy">简单</span></label>
-                    <label><input type="checkbox" value="2d_mul" checked> 两位数×一位数 <span class="difficulty-tag easy">简单</span></label>
-                    <label><input type="checkbox" value="3d_addsub"> 三位数加减 <span class="difficulty-tag medium">中等</span></label>
-                    <label><input type="checkbox" value="div_2d"> 多位数÷两位数 <span class="difficulty-tag medium">中等</span></label>
-                    <label><input type="checkbox" value="div_3d"> 多位数÷三位数 <span class="difficulty-tag hard">困难</span></label>
-                    <label><input type="checkbox" value="div_4d_fill"> 四位数除法(填空) <span class="difficulty-tag hard">困难</span></label>
-                    <label><input type="checkbox" value="div_4d_choice"> 四位数除法(选择) <span class="difficulty-tag hard">困难</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="2d_addsub" checked><span>两位数加减</span><span class="difficulty-tag easy">简单</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="2d_mul" checked><span>两位数×一位数</span><span class="difficulty-tag easy">简单</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="3d_addsub"><span>三位数加减</span><span class="difficulty-tag medium">中等</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="div_2d"><span>多位数÷两位数</span><span class="difficulty-tag medium">中等</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="div_3d"><span>多位数÷三位数</span><span class="difficulty-tag hard">困难</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="div_4d_fill"><span>四位数除法（填空）</span><span class="difficulty-tag hard">困难</span></label>
+                    <label class="choice-chip"><input type="checkbox" value="div_4d_choice"><span>四位数除法（选择）</span><span class="difficulty-tag hard">困难</span></label>
                 </div>
             </div>
-            <div style="margin-top: 16px;">
-                <label style="display: block; margin-bottom: 8px; font-size: 0.9em; color: var(--text);">出题规则说明</label>
-                <div style="padding: 12px; background: #f5f5f5; border-radius: 8px; font-size: 0.85em; color: var(--text); line-height: 1.8;">
-                    • 两位数加减：10-99 ± 10-99<br>
-                    • 两位数×一位数：10-99 × 2-9<br>
-                    • 三位数加减：100-999 ± 100-999<br>
-                    • 多位数÷两位数：五位数÷两位数（取商首位）<br>
-                    • 多位数÷三位数：五位数÷三位数（取商前两位）<br>
-                    • 四位数除法：四位数÷四位数（估算）
+            <div class="setting-block">
+                <p class="setting-block-title">出题规则说明</p>
+                <div class="rules-note">
+                    <p>两位数加减：10-99 ± 10-99</p>
+                    <p>两位数×一位数：10-99 × 2-9</p>
+                    <p>三位数加减：100-999 ± 100-999</p>
+                    <p>多位数÷两位数：五位数÷两位数（取商首位）</p>
+                    <p>多位数÷三位数：五位数÷三位数（取商前两位）</p>
+                    <p>四位数除法：四位数÷四位数（估算）</p>
+                </div>
+            </div>
+            <div class="setting-block">
+                <p class="setting-block-title">速算技巧提示</p>
+                <div class="tips-grid">
+                    <article class="tip-card" data-tip-types="2d_addsub">
+                        <span class="tip-badge">对应题型</span>
+                        <h3>两位数加减</h3>
+                        <p><strong>先凑整，再回补。</strong> 例如 `48 + 27`，先看成 `50 + 25 = 75`。做减法时先减整十，再调个位，能明显降低心算负担。</p>
+                    </article>
+                    <article class="tip-card" data-tip-types="2d_mul">
+                        <span class="tip-badge">对应题型</span>
+                        <h3>两位数 × 一位数</h3>
+                        <p><strong>拆成整十和个位。</strong> 例如 `36 × 4 = 30 × 4 + 6 × 4`。先算大块，再补小块，速度比直接竖想更稳定。</p>
+                    </article>
+                    <article class="tip-card" data-tip-types="3d_addsub">
+                        <span class="tip-badge">对应题型</span>
+                        <h3>三位数加减</h3>
+                        <p><strong>按位分层处理。</strong> 先看百位，再看十位和个位；减法遇到借位时，先把高位关系想清楚，避免中途反复重算。</p>
+                    </article>
+                    <article class="tip-card" data-tip-types="div_2d">
+                        <span class="tip-badge">对应题型</span>
+                        <h3>五位数 ÷ 两位数</h3>
+                        <p><strong>抓商的首位。</strong> 先比较被除数前两位或前三位和除数的大小，快速判断首位商大约是 `1` 到 `9` 中的哪一个。</p>
+                    </article>
+                    <article class="tip-card" data-tip-types="div_3d">
+                        <span class="tip-badge">对应题型</span>
+                        <h3>五位数 ÷ 三位数</h3>
+                        <p><strong>先估前两位商。</strong> 用前几位做近似比较，先确定商落在几十几，再看乘回去是否偏大或偏小，及时微调。</p>
+                    </article>
+                    <article class="tip-card" data-tip-types="div_4d_fill div_4d_choice">
+                        <span class="tip-badge">对应题型</span>
+                        <h3>四位数除法估算</h3>
+                        <p><strong>同位数优先约整。</strong> 把除数和被除数同时看成接近的整百或整千数，先估范围，再判断更靠近哪个选项或答案。</p>
+                    </article>
+                    <article class="tip-card active" data-tip-general="true">
+                        <span class="tip-badge">通用技巧</span>
+                        <h3>通用练习节奏</h3>
+                        <p><strong>先准后快。</strong> 遇到难题先估范围、再给答案；平时练习重点是稳定正确率，倒计时模式再逐步提速，不要一开始就抢秒数。</p>
+                    </article>
+                    <article class="tip-card active" data-tip-general="true">
+                        <span class="tip-badge">通用技巧</span>
+                        <h3>错题复盘方法</h3>
+                        <p><strong>只找失误点，不重复抄题。</strong> 每次错题先判断是看错数、进退位错、还是估算偏差，针对原因改，比机械重做更有效。</p>
+                    </article>
                 </div>
             </div>
             <div class="btn-group">
                 <button class="btn btn-primary" onclick="startQuiz()">开始练习</button>
-                <button class="btn btn-secondary" onclick="startCountdown()">⏱️ 倒计时3分钟</button>
-                <button class="btn btn-secondary" onclick="startCountdown(5)">⏱️ 倒计时5分钟</button>
-                <button class="btn btn-secondary" onclick="startTimesTable()">🔢 倍数练习</button>
-                <button class="btn btn-danger" onclick="startWrongQuiz()">❌ 错题重做</button>
+                <button class="btn btn-secondary" onclick="startCountdown()">3分钟倒计时</button>
+                <button class="btn btn-secondary" onclick="startCountdown(5)">5分钟倒计时</button>
+                <button class="btn btn-secondary" onclick="startTimesTable()">倍数练习</button>
+                <button class="btn btn-danger" onclick="startWrongQuiz()">错题重做</button>
             </div>
         </div>
 
         <!-- 答题区域 -->
         <div class="card quiz-area hidden" id="quiz-card">
+            <div class="card-head quiz-card-head">
+                <div>
+                    <p class="section-tag">Live Session</p>
+                    <h2>即时练习</h2>
+                </div>
+                <p class="card-intro">题目、计时、答案输入与结果反馈都集中在这一块，避免切换视线。</p>
+            </div>
             <div class="quiz-header">
                 <span class="quiz-progress" id="quiz-progress">第 1/10 题</span>
                 <span class="quiz-timer" id="quiz-timer">15.0秒</span>
@@ -639,7 +1690,7 @@
     <div class="modal" id="history-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>📋 历史记录</h2>
+                <h2>历史记录</h2>
                 <button class="close-btn" onclick="closeModal('history')">&times;</button>
             </div>
             <div id="history-content"></div>
@@ -650,7 +1701,7 @@
     <div class="modal" id="ranking-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>🏆 排行榜</h2>
+                <h2>排行榜</h2>
                 <button class="close-btn" onclick="closeModal('ranking')">&times;</button>
             </div>
             <div class="tab-buttons">
@@ -666,10 +1717,25 @@
     <div class="modal" id="wrong-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>❌ 错题本</h2>
+                <h2>错题本</h2>
                 <button class="close-btn" onclick="closeModal('wrong')">&times;</button>
             </div>
             <div id="wrong-content"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="saved-sets-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>已保存题库</h2>
+                <button class="close-btn" onclick="closeModal('saved-sets')">&times;</button>
+            </div>
+            <div class="btn-group tight">
+                <button class="btn btn-primary" onclick="exportSavedSets()">导出全部题库</button>
+                <button class="btn btn-secondary" onclick="triggerSavedSetsImport()">导入题库 JSON</button>
+            </div>
+            <div id="saved-sets-content"></div>
+            <input type="file" id="saved-sets-import-input" accept=".json,application/json" class="hidden">
         </div>
     </div>
 
@@ -677,14 +1743,89 @@
     <div class="modal" id="result-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>🎉 练习完成</h2>
+                <h2>练习完成</h2>
                 <button class="close-btn" onclick="closeResult()">&times;</button>
             </div>
             <div id="result-content"></div>
         </div>
     </div>
 
+    <!-- 文件解题弹窗 -->
+    <div class="modal file-solver-modal" id="file-solver-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>文件解题</h2>
+                <button class="close-btn" onclick="closeModal('file-solver')">&times;</button>
+            </div>
+            <div class="file-solver-shell">
+                <div class="file-dropzone" id="file-dropzone">
+                    <h3>拖入 PDF 或题目图片</h3>
+                    <p>支持 `PDF / PNG / JPG / JPEG / WEBP`。系统会尝试识别文件内的算式并批量求解，你可以在结果表中继续编辑本次识别内容。</p>
+                    <div class="inline-form" style="margin-top: 16px;">
+                        <input type="text" id="file-set-name-input" placeholder="为这次识别结果命名，保存题库时使用">
+                    </div>
+                    <div class="file-solver-actions">
+                        <button class="btn btn-primary" onclick="triggerFilePicker()">选择文件</button>
+                        <button class="btn btn-primary" onclick="saveCurrentFileSolveSet()">保存题库</button>
+                        <button class="btn btn-secondary" onclick="recalculateAllFileSolveItems()">重新计算全部</button>
+                        <button class="btn btn-secondary" onclick="copyFileSolveResults()">复制结果</button>
+                        <button class="btn btn-danger" onclick="clearFileSolveSession()">清空本次</button>
+                    </div>
+                    <div class="file-solver-status" id="file-solver-status">等待导入文件。</div>
+                    <input type="file" id="file-input" accept=".pdf,image/png,image/jpeg,image/jpg,image/webp" class="hidden">
+                </div>
+                <p class="file-solver-note">说明：PDF 会先转页面图像后再识别；图片识别结果受清晰度影响较大。复杂扫描件建议识别后人工复核。</p>
+                <div class="file-solver-summary" id="file-solver-summary">
+                    <div class="file-solver-summary-item">
+                        <div class="file-solver-summary-value" id="file-solver-file-name">未导入</div>
+                        <div class="file-solver-summary-label">当前文件</div>
+                    </div>
+                    <div class="file-solver-summary-item">
+                        <div class="file-solver-summary-value" id="file-solver-item-count">0</div>
+                        <div class="file-solver-summary-label">识别题目数</div>
+                    </div>
+                    <div class="file-solver-summary-item">
+                        <div class="file-solver-summary-value" id="file-solver-solved-count">0</div>
+                        <div class="file-solver-summary-label">已求解条目</div>
+                    </div>
+                    <div class="file-solver-summary-item">
+                        <div class="file-solver-summary-value" id="file-solver-source-count">0</div>
+                        <div class="file-solver-summary-label">来源页数 / 段数</div>
+                    </div>
+                </div>
+                <div class="file-solver-toolbar">
+                    <span class="file-solver-note">可直接编辑“识别题目”和“答案”列；如果修改了算式，可点“重算”自动更新答案。</span>
+                </div>
+                <div class="file-solver-results">
+                    <div class="file-solver-table-wrap" id="file-solver-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script>
+        window.pdfjsReady = import('https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.394/build/pdf.min.mjs')
+            .then((pdfjsLib) => {
+                window.pdfjsLib = pdfjsLib;
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.394/build/pdf.worker.min.mjs';
+                return pdfjsLib;
+            });
+    </script>
+    <script>
+        const REWARD_STORAGE_KEY = 'dailyCheckinRewards';
+        const SAVED_FILE_SETS_STORAGE_KEY = 'savedFileProblemSets';
+        const DAILY_QUOTES = [
+            { text: '天才是百分之一的灵感，加上百分之九十九的汗水。', author: '托马斯·爱迪生' },
+            { text: '我从不担心行动迟缓，我只担心自己停滞不前。', author: '亚伯拉罕·林肯' },
+            { text: '成功并非终点，勇气才是继续前行的关键。', author: '温斯顿·丘吉尔' },
+            { text: '教育的根是苦的，但其果实是甜的。', author: '亚里士多德' },
+            { text: '不要等待时机，去创造时机。', author: '乔治·萧伯纳' },
+            { text: '哪怕进步很小，只要方向正确，就值得坚持。', author: '玛丽·居里' },
+            { text: '学习不是为了比较，而是为了让自己拥有更多选择。', author: '培根' },
+            { text: '今天能完成的练习，不要留给明天的犹豫。', author: '富兰克林' }
+        ];
+
         let state = {
             mode: 'normal',
             questions: [],
@@ -700,6 +1841,1129 @@
             countdownInterval: null,
             isPaused: false
         };
+
+        function renderDailyQuote() {
+            const quote = DAILY_QUOTES[Math.floor(Math.random() * DAILY_QUOTES.length)];
+            document.getElementById('daily-quote-text').textContent = quote.text;
+            document.getElementById('daily-quote-author').textContent = `- ${quote.author}`;
+        }
+
+        function getDateKey(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function parseDateKey(dateKey) {
+            const [year, month, day] = dateKey.split('-').map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        function getDaysBetween(dateA, dateB) {
+            const first = parseDateKey(dateA);
+            const second = parseDateKey(dateB);
+            const utcFirst = Date.UTC(first.getFullYear(), first.getMonth(), first.getDate());
+            const utcSecond = Date.UTC(second.getFullYear(), second.getMonth(), second.getDate());
+            return Math.round((utcSecond - utcFirst) / 86400000);
+        }
+
+        function getDefaultRewardState() {
+            return {
+                totalPoints: 0,
+                streakDays: 0,
+                lastCheckInDate: '',
+                milestone30Count: 0,
+                records: {}
+            };
+        }
+
+        function loadRewardState() {
+            const raw = JSON.parse(localStorage.getItem(REWARD_STORAGE_KEY) || 'null');
+            if (!raw || typeof raw !== 'object') {
+                return getDefaultRewardState();
+            }
+
+            return {
+                totalPoints: Number(raw.totalPoints) || 0,
+                streakDays: Number(raw.streakDays) || 0,
+                lastCheckInDate: typeof raw.lastCheckInDate === 'string' ? raw.lastCheckInDate : '',
+                milestone30Count: Number(raw.milestone30Count) || 0,
+                records: raw.records && typeof raw.records === 'object' ? raw.records : {}
+            };
+        }
+
+        function saveRewardState(rewardState) {
+            localStorage.setItem(REWARD_STORAGE_KEY, JSON.stringify(rewardState));
+        }
+
+        function getRewardRecord(rewardState, dateKey) {
+            const record = rewardState.records[dateKey];
+            if (record && typeof record === 'object') {
+                return {
+                    checkedIn: Boolean(record.checkedIn),
+                    questionCount: Number(record.questionCount) || 0,
+                    awardedQuestionBlocks: Number(record.awardedQuestionBlocks) || 0,
+                    pointsEarned: Number(record.pointsEarned) || 0
+                };
+            }
+
+            return {
+                checkedIn: false,
+                questionCount: 0,
+                awardedQuestionBlocks: 0,
+                pointsEarned: 0
+            };
+        }
+
+        function applyDailyRewards(completedQuestions) {
+            const rewardState = loadRewardState();
+            const todayKey = getDateKey();
+            const rewardRecord = getRewardRecord(rewardState, todayKey);
+            const rewardItems = [];
+            let earnedPoints = 0;
+            let milestoneTriggered = false;
+
+            if (rewardState.lastCheckInDate !== todayKey) {
+                if (rewardState.lastCheckInDate) {
+                    const diffDays = getDaysBetween(rewardState.lastCheckInDate, todayKey);
+                    rewardState.streakDays = diffDays === 1 ? rewardState.streakDays + 1 : 1;
+                } else {
+                    rewardState.streakDays = 1;
+                }
+
+                rewardState.lastCheckInDate = todayKey;
+                rewardRecord.checkedIn = true;
+                earnedPoints += 5;
+                rewardItems.push('今日打卡 +5 分');
+            }
+
+            rewardRecord.questionCount += completedQuestions;
+            const currentBlocks = Math.floor(rewardRecord.questionCount / 10);
+            const newBlocks = currentBlocks - rewardRecord.awardedQuestionBlocks;
+
+            if (newBlocks > 0) {
+                const questionBonus = newBlocks * 5;
+                rewardRecord.awardedQuestionBlocks = currentBlocks;
+                earnedPoints += questionBonus;
+                rewardItems.push(`今日累计题量奖励 +${questionBonus} 分`);
+            }
+
+            const milestoneCount = Math.floor(rewardState.streakDays / 30);
+            if (milestoneCount > rewardState.milestone30Count) {
+                const newMilestones = milestoneCount - rewardState.milestone30Count;
+                const milestoneBonus = newMilestones * 30;
+                rewardState.milestone30Count = milestoneCount;
+                earnedPoints += milestoneBonus;
+                milestoneTriggered = true;
+                rewardItems.push(`连胜 ${milestoneCount * 30} 天里程碑 +${milestoneBonus} 分`);
+            }
+
+            rewardState.totalPoints += earnedPoints;
+            rewardRecord.pointsEarned += earnedPoints;
+            rewardState.records[todayKey] = rewardRecord;
+            saveRewardState(rewardState);
+
+            return {
+                totalPoints: rewardState.totalPoints,
+                streakDays: rewardState.streakDays,
+                todayQuestionCount: rewardRecord.questionCount,
+                earnedPoints,
+                rewardItems,
+                milestoneTriggered
+            };
+        }
+
+        function renderRewardBoard() {
+            const rewardState = loadRewardState();
+            const todayKey = getDateKey();
+            const rewardRecord = getRewardRecord(rewardState, todayKey);
+            const checkedInToday = rewardState.lastCheckInDate === todayKey;
+            const progressInCurrentBlock = rewardRecord.questionCount % 10;
+            const remainingForNextBonus = progressInCurrentBlock === 0 ? 10 : 10 - progressInCurrentBlock;
+            const streakProgress = Math.min((rewardState.streakDays % 30 || (rewardState.streakDays >= 30 ? 30 : 0)) / 30 * 100, 100);
+
+            document.getElementById('reward-status').textContent = checkedInToday ? '已打卡' : '未打卡';
+            document.getElementById('reward-streak').textContent = `${rewardState.streakDays} 天`;
+            document.getElementById('reward-points').textContent = `${rewardState.totalPoints} 分`;
+            document.getElementById('reward-today-count').textContent = `${rewardRecord.questionCount} 题`;
+            document.getElementById('reward-progress-fill').style.width = `${streakProgress}%`;
+
+            const badgeText = rewardState.streakDays >= 30
+                ? `已完成 ${Math.floor(rewardState.streakDays / 30)} 次 30 天里程碑`
+                : '30 天目标进行中';
+            document.getElementById('reward-milestone-badge').textContent = badgeText;
+
+            if (!checkedInToday) {
+                document.getElementById('reward-progress-text').textContent = '今天还没有开始练习，完成任意一轮即可自动打卡并获得 5 分。';
+            } else if (remainingForNextBonus === 10) {
+                document.getElementById('reward-progress-text').textContent = `今天已经累计 ${rewardRecord.questionCount} 题，下一档题量奖励从新的一组 10 题开始计算。`;
+            } else {
+                document.getElementById('reward-progress-text').textContent = `今天已经累计 ${rewardRecord.questionCount} 题，再做 ${remainingForNextBonus} 题可再得 5 分。`;
+            }
+
+            document.getElementById('reward-next-bonus').textContent = `今日已获得 ${rewardRecord.pointsEarned} 分，其中打卡固定奖励 5 分，题量奖励按每满 10 题递增。`;
+
+            const nextMilestoneTarget = rewardState.streakDays < 30
+                ? 30
+                : (Math.floor(rewardState.streakDays / 30) + 1) * 30;
+            const daysLeft = Math.max(nextMilestoneTarget - rewardState.streakDays, 0);
+            document.getElementById('reward-milestone-text').textContent = daysLeft === 0
+                ? '当前已触发 30 天连胜里程碑，继续坚持会累计到下一档。'
+                : `距离下一次连胜里程碑还差 ${daysLeft} 天。`;
+        }
+
+        function renderHeroProgressPanel() {
+            const rewardState = loadRewardState();
+            const todayKey = getDateKey();
+            const rewardRecord = getRewardRecord(rewardState, todayKey);
+            const history = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+            const totalQuestionCount = history.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
+
+            const todayTarget = 30;
+            const todayProgress = Math.min(rewardRecord.questionCount, todayTarget);
+            const todayPercent = Math.min(todayProgress / todayTarget * 100, 100);
+
+            const streakTarget = 30;
+            const streakProgress = rewardState.streakDays % streakTarget || (rewardState.streakDays >= streakTarget ? streakTarget : 0);
+            const streakPercent = Math.min(streakProgress / streakTarget * 100, 100);
+
+            const totalTarget = 500;
+            const totalProgress = Math.min(totalQuestionCount, totalTarget);
+            const totalPercent = Math.min(totalProgress / totalTarget * 100, 100);
+
+            document.getElementById('hero-progress-points').textContent = `${rewardState.totalPoints} 分`;
+            document.getElementById('hero-progress-streak').textContent = `${rewardState.streakDays} 天`;
+
+            document.getElementById('hero-today-progress-value').textContent = `${rewardRecord.questionCount} / ${todayTarget} 题`;
+            document.getElementById('hero-today-progress-fill').style.width = `${todayPercent}%`;
+            document.getElementById('hero-today-progress-note').textContent = rewardRecord.questionCount >= todayTarget
+                ? '今天的基础题量目标已经完成，可以继续冲击更多积分。'
+                : `今天还差 ${todayTarget - rewardRecord.questionCount} 题达到 30 题节奏目标。`;
+
+            document.getElementById('hero-streak-progress-value').textContent = `${streakProgress} / ${streakTarget} 天`;
+            document.getElementById('hero-streak-progress-fill').style.width = `${streakPercent}%`;
+            document.getElementById('hero-streak-progress-note').textContent = rewardState.streakDays >= streakTarget
+                ? `已完成 ${Math.floor(rewardState.streakDays / streakTarget)} 次 30 天里程碑，继续保持。`
+                : `距离 30 天连胜还差 ${streakTarget - rewardState.streakDays} 天。`;
+
+            document.getElementById('hero-total-progress-value').textContent = `${totalQuestionCount} / ${totalTarget} 题`;
+            document.getElementById('hero-total-progress-fill').style.width = `${totalPercent}%`;
+            document.getElementById('hero-total-progress-note').textContent = totalQuestionCount >= totalTarget
+                ? '累计练习量已经达到 500 题，可以继续扩大题库和复习深度。'
+                : `历史累计再完成 ${totalTarget - totalQuestionCount} 题可达到 500 题里程碑。`;
+        }
+
+        const fileSolverState = {
+            fileName: '',
+            setName: '',
+            status: '等待导入文件。',
+            items: [],
+            sources: [],
+            isProcessing: false
+        };
+
+        function loadSavedFileSets() {
+            const raw = JSON.parse(localStorage.getItem(SAVED_FILE_SETS_STORAGE_KEY) || '[]');
+            return Array.isArray(raw) ? raw : [];
+        }
+
+        function saveSavedFileSets(sets) {
+            localStorage.setItem(SAVED_FILE_SETS_STORAGE_KEY, JSON.stringify(sets));
+        }
+
+        function getSavedSetSignature(set) {
+            const firstItems = Array.isArray(set.items) ? set.items.slice(0, 5).map((item) => `${item.expression}|${item.answer}`).join('||') : '';
+            return `${set.title || ''}::${set.itemCount || 0}::${firstItems}`;
+        }
+
+        function normalizeImportedSavedSet(rawSet, fallbackIndex) {
+            if (!rawSet || typeof rawSet !== 'object' || !Array.isArray(rawSet.items)) {
+                return null;
+            }
+
+            const items = rawSet.items
+                .filter((item) => item && typeof item === 'object')
+                .map((item) => ({
+                    source: typeof item.source === 'string' ? item.source : '导入题目',
+                    expression: typeof item.expression === 'string' ? item.expression : '',
+                    answer: item.answer ?? '',
+                    status: typeof item.status === 'string' ? item.status : '已导入',
+                    tag: typeof item.tag === 'string' ? item.tag : 'warning',
+                    valid: Boolean(item.valid)
+                }))
+                .filter((item) => item.expression);
+
+            if (!items.length) {
+                return null;
+            }
+
+            return {
+                id: typeof rawSet.id === 'string' ? `${rawSet.id}-import-${Date.now()}-${fallbackIndex}` : `imported-set-${Date.now()}-${fallbackIndex}`,
+                title: typeof rawSet.title === 'string' && rawSet.title.trim() ? rawSet.title : `导入题库 ${fallbackIndex + 1}`,
+                createdAt: typeof rawSet.createdAt === 'string' ? rawSet.createdAt : new Date().toLocaleString('zh-CN'),
+                sourceCount: Number(rawSet.sourceCount) || 0,
+                itemCount: items.length,
+                validItemCount: items.filter((item) => item.valid || parseExpressionToQuestion(item.expression, item.answer)).length,
+                items
+            };
+        }
+
+        function buildSavedSetPayload(customTitle = '') {
+            const normalizedItems = fileSolverState.items.map((item) => {
+                const solved = solveArithmeticExpression(item.expression);
+                return {
+                    source: item.source,
+                    expression: item.expression,
+                    answer: item.answer || solved.answer,
+                    status: item.status,
+                    tag: item.tag,
+                    valid: Boolean(solved.answer)
+                };
+            });
+
+            return {
+                id: `saved-set-${Date.now()}`,
+                title: customTitle || fileSolverState.fileName || `文件题库 ${new Date().toLocaleString('zh-CN')}`,
+                createdAt: new Date().toLocaleString('zh-CN'),
+                sourceCount: fileSolverState.sources.length,
+                itemCount: normalizedItems.length,
+                validItemCount: normalizedItems.filter((item) => item.valid).length,
+                items: normalizedItems
+            };
+        }
+
+        function parseExpressionToQuestion(expression, answer) {
+            const normalized = normalizeExpression(expression).replace(/\s+/g, '');
+            const matched = normalized.match(/^(-?\d+(?:\.\d+)?)([+\-×÷])(-?\d+(?:\.\d+)?)$/);
+            if (!matched) return null;
+
+            const num1 = parseFloat(matched[1]);
+            const op = matched[2];
+            const num2 = parseFloat(matched[3]);
+            const solvedAnswer = answer !== '' && answer !== null && answer !== undefined
+                ? parseFloat(String(answer))
+                : parseFloat(solveArithmeticExpression(normalized).answer);
+
+            if (!Number.isFinite(num1) || !Number.isFinite(num2) || !Number.isFinite(solvedAnswer)) {
+                return null;
+            }
+
+            return {
+                num1,
+                num2,
+                op,
+                answer: solvedAnswer,
+                type: 'saved_file_set',
+                isChoice: false,
+                options: [],
+                quotientType: null
+            };
+        }
+
+        function resetQuizState() {
+            state.current = 0;
+            state.correct = 0;
+            state.wrong = 0;
+            state.times = [];
+        }
+
+        function startPracticeWithQuestions(questions, mode = 'saved') {
+            if (!questions.length) {
+                alert('当前没有可练习的题目。');
+                return;
+            }
+
+            state.mode = mode;
+            state.timeLimit = parseInt(document.getElementById('time-limit').value);
+            state.questions = questions;
+            resetQuizState();
+            clearInterval(state.timerInterval);
+            clearInterval(state.countdownInterval);
+            document.getElementById('settings-card').classList.add('hidden');
+            document.getElementById('quiz-card').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function openFileSolverModal() {
+            document.getElementById('file-solver-modal').classList.add('show');
+            renderFileSolveResults();
+        }
+
+        function updateFileSolverStatus(message) {
+            fileSolverState.status = message;
+            document.getElementById('file-solver-status').textContent = message;
+        }
+
+        function triggerFilePicker() {
+            document.getElementById('file-input').click();
+        }
+
+        function saveCurrentFileSolveSet() {
+            if (fileSolverState.items.length === 0) {
+                updateFileSolverStatus('当前没有可保存的题目。');
+                return;
+            }
+
+            const defaultTitle = fileSolverState.fileName || `文件题库 ${new Date().toLocaleString('zh-CN')}`;
+            const inputTitle = document.getElementById('file-set-name-input').value.trim();
+            const finalTitle = inputTitle || fileSolverState.setName || defaultTitle;
+            const sets = loadSavedFileSets();
+            const payload = buildSavedSetPayload(finalTitle);
+            sets.unshift(payload);
+            saveSavedFileSets(sets.slice(0, 20));
+            fileSolverState.setName = finalTitle;
+            document.getElementById('file-set-name-input').value = finalTitle;
+            updateFileSolverStatus(`已保存题库：${payload.title}`);
+        }
+
+        function loadSavedSetIntoEditor(setId) {
+            const selectedSet = loadSavedFileSets().find((set) => set.id === setId);
+            if (!selectedSet) {
+                alert('未找到该题库。');
+                return;
+            }
+
+            fileSolverState.fileName = selectedSet.title;
+            fileSolverState.setName = selectedSet.title;
+            fileSolverState.sources = Array.from({ length: selectedSet.sourceCount || 0 }, (_, index) => ({
+                source: `已保存来源 ${index + 1}`
+            }));
+            fileSolverState.items = selectedSet.items.map((item, index) => ({
+                id: `${setId}-${index}`,
+                source: item.source,
+                expression: item.expression,
+                answer: item.answer,
+                status: item.status || '已加载',
+                tag: item.tag || 'warning'
+            }));
+            document.getElementById('file-set-name-input').value = selectedSet.title;
+            updateFileSolverStatus(`已载入题库：${selectedSet.title}`);
+            closeModal('saved-sets');
+            openFileSolverModal();
+        }
+
+        function startSavedSetPractice(setId) {
+            const selectedSet = loadSavedFileSets().find((set) => set.id === setId);
+            if (!selectedSet) {
+                alert('未找到该题库。');
+                return;
+            }
+
+            const questions = selectedSet.items
+                .map((item) => parseExpressionToQuestion(item.expression, item.answer))
+                .filter(Boolean);
+
+            if (!questions.length) {
+                alert('该题库里没有可直接练习的完整题目。');
+                return;
+            }
+
+            closeModal('saved-sets');
+            startPracticeWithQuestions(questions, 'saved');
+        }
+
+        function deleteSavedSet(setId) {
+            const sets = loadSavedFileSets();
+            const nextSets = sets.filter((set) => set.id !== setId);
+            saveSavedFileSets(nextSets);
+            renderSavedSets();
+        }
+
+        function startRenameSavedSet(setId) {
+            renderSavedSets(setId);
+        }
+
+        function cancelRenameSavedSet() {
+            renderSavedSets();
+        }
+
+        function renameSavedSet(setId) {
+            const sets = loadSavedFileSets();
+            const targetSet = sets.find((set) => set.id === setId);
+            if (!targetSet) {
+                alert('未找到该题库。');
+                return;
+            }
+
+            const input = document.getElementById(`rename-input-${setId}`);
+            if (!input) return;
+            const inputTitle = input.value;
+            const finalTitle = inputTitle.trim();
+            if (!finalTitle) {
+                alert('题库名称不能为空。');
+                return;
+            }
+
+            targetSet.title = finalTitle;
+            saveSavedFileSets(sets);
+            renderSavedSets();
+        }
+
+        function exportSavedSets() {
+            const sets = loadSavedFileSets();
+            if (!sets.length) {
+                alert('当前没有可导出的题库。');
+                return;
+            }
+
+            const payload = {
+                version: 1,
+                exportedAt: new Date().toLocaleString('zh-CN'),
+                sets
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `susuan-saved-sets-${getDateKey()}.json`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function triggerSavedSetsImport() {
+            document.getElementById('saved-sets-import-input').click();
+        }
+
+        async function importSavedSetsFromFile(file) {
+            if (!file) return;
+
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const importedSetsRaw = Array.isArray(parsed) ? parsed : parsed.sets;
+                if (!Array.isArray(importedSetsRaw)) {
+                    throw new Error('文件格式不正确');
+                }
+
+                const normalizedSets = importedSetsRaw
+                    .map((set, index) => normalizeImportedSavedSet(set, index))
+                    .filter(Boolean);
+
+                if (!normalizedSets.length) {
+                    throw new Error('没有识别到可导入的题库');
+                }
+
+                const existingSets = loadSavedFileSets();
+                const merged = [...existingSets];
+                const signatures = new Set(existingSets.map(getSavedSetSignature));
+
+                normalizedSets.forEach((set) => {
+                    const signature = getSavedSetSignature(set);
+                    if (!signatures.has(signature)) {
+                        merged.unshift(set);
+                        signatures.add(signature);
+                    }
+                });
+
+                saveSavedFileSets(merged.slice(0, 50));
+                renderSavedSets();
+                alert(`导入完成，当前题库数量：${Math.min(merged.length, 50)}`);
+            } catch (error) {
+                console.error(error);
+                alert(`导入失败：${error.message || '文件读取异常'}`);
+            }
+        }
+
+        function renderSavedSets(editingSetId = '') {
+            const sets = loadSavedFileSets();
+            const container = document.getElementById('saved-sets-content');
+
+            if (sets.length === 0) {
+                container.innerHTML = '<div class="empty-state">还没有保存过文件题库</div>';
+                return;
+            }
+
+            container.innerHTML = `<div class="saved-sets-list">${sets.map((set) => `
+                <div class="saved-set-card">
+                    <div class="saved-set-head">
+                        <div class="saved-set-title">${escapeHtml(set.title)}</div>
+                        <span class="file-solver-tag success">${set.validItemCount || 0} 道可练习</span>
+                    </div>
+                    <div class="saved-set-meta">
+                        <span>${escapeHtml(set.createdAt)}</span>
+                        <span>${set.itemCount || 0} 道题</span>
+                        <span>${set.sourceCount || 0} 个来源</span>
+                    </div>
+                    <div class="saved-set-actions">
+                        <button class="btn btn-primary" onclick="startSavedSetPractice('${escapeHtml(set.id)}')">开始练习</button>
+                        <button class="btn btn-secondary" onclick="loadSavedSetIntoEditor('${escapeHtml(set.id)}')">继续编辑</button>
+                        <button class="btn btn-secondary" onclick="startRenameSavedSet('${escapeHtml(set.id)}')">重命名</button>
+                        <button class="btn btn-danger" onclick="deleteSavedSet('${escapeHtml(set.id)}')">删除</button>
+                    </div>
+                    ${editingSetId === set.id ? `
+                        <div class="saved-set-rename">
+                            <input type="text" id="rename-input-${escapeHtml(set.id)}" value="${escapeHtml(set.title)}">
+                            <button class="btn btn-primary" onclick="renameSavedSet('${escapeHtml(set.id)}')">保存名称</button>
+                            <button class="btn btn-secondary" onclick="cancelRenameSavedSet()">取消</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('')}</div>`;
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatCalculatedValue(value) {
+            if (!Number.isFinite(value)) return '';
+            if (Number.isInteger(value)) return String(value);
+            return parseFloat(value.toFixed(4)).toString();
+        }
+
+        function normalizeExpression(rawExpression) {
+            return rawExpression
+                .replace(/[＝=]/g, '')
+                .replace(/[xX＊*]/g, '×')
+                .replace(/[÷／/]/g, '÷')
+                .replace(/[，]/g, '.')
+                .replace(/[Oo]/g, '0')
+                .replace(/[Il]/g, '1')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function solveArithmeticExpression(rawExpression) {
+            const expression = normalizeExpression(rawExpression).replace(/\s+/g, '');
+            const matched = expression.match(/^(-?\d+(?:\.\d+)?)([+\-×÷])(-?\d+(?:\.\d+)?)$/);
+            if (!matched) {
+                return { answer: '', status: '无法识别算式', tag: 'warning' };
+            }
+
+            const left = parseFloat(matched[1]);
+            const operator = matched[2];
+            const right = parseFloat(matched[3]);
+
+            if (!Number.isFinite(left) || !Number.isFinite(right)) {
+                return { answer: '', status: '数字识别失败', tag: 'error' };
+            }
+
+            if (operator === '÷' && right === 0) {
+                return { answer: '', status: '除数不能为 0', tag: 'error' };
+            }
+
+            let result = 0;
+            if (operator === '+') result = left + right;
+            if (operator === '-') result = left - right;
+            if (operator === '×') result = left * right;
+            if (operator === '÷') result = left / right;
+
+            return {
+                answer: formatCalculatedValue(result),
+                status: '已自动求解',
+                tag: 'success'
+            };
+        }
+
+        function extractExpressionsFromText(text, sourceLabel) {
+            const lines = text
+                .split(/\n+/)
+                .map((line) => line.trim())
+                .filter(Boolean);
+            const pattern = /\d+(?:[.,]\d+)?\s*[+\-×xX＊*÷/]\s*\d+(?:[.,]\d+)?/g;
+            const items = [];
+
+            lines.forEach((line, lineIndex) => {
+                const cleanedLine = line
+                    .replace(/[?？]/g, ' ')
+                    .replace(/[=＝]/g, ' ')
+                    .replace(/_/g, ' ');
+                const matches = cleanedLine.match(pattern);
+
+                if (!matches) return;
+
+                matches.forEach((match, matchIndex) => {
+                    const expression = normalizeExpression(match);
+                    const solved = solveArithmeticExpression(expression);
+                    items.push({
+                        id: `${sourceLabel}-${lineIndex}-${matchIndex}-${expression}`,
+                        source: sourceLabel,
+                        expression,
+                        answer: solved.answer,
+                        status: solved.status,
+                        tag: solved.tag
+                    });
+                });
+            });
+
+            return items;
+        }
+
+        function normalizeOcrNumber(value) {
+            return String(value || '')
+                .replace(/[Oo]/g, '0')
+                .replace(/[Il|]/g, '1')
+                .replace(/S/g, '5')
+                .replace(/B/g, '8')
+                .replace(/\s+/g, '')
+                .replace(/[^0-9]/g, '');
+        }
+
+        function clusterLinePositions(positions, maxGap = 2) {
+            const clusters = [];
+            positions.forEach((position) => {
+                if (!clusters.length || position - clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1] > maxGap) {
+                    clusters.push([position]);
+                } else {
+                    clusters[clusters.length - 1].push(position);
+                }
+            });
+
+            return clusters.map((cluster) => Math.round(cluster.reduce((sum, value) => sum + value, 0) / cluster.length));
+        }
+
+        function findLongestRegularRun(values, minGap, maxGap) {
+            if (!values.length) return [];
+
+            let bestRun = [values[0]];
+            let currentRun = [values[0]];
+
+            for (let index = 1; index < values.length; index++) {
+                const gap = values[index] - values[index - 1];
+                if (gap >= minGap && gap <= maxGap) {
+                    currentRun.push(values[index]);
+                } else {
+                    if (currentRun.length > bestRun.length) {
+                        bestRun = [...currentRun];
+                    }
+                    currentRun = [values[index]];
+                }
+            }
+
+            if (currentRun.length > bestRun.length) {
+                bestRun = currentRun;
+            }
+
+            return bestRun;
+        }
+
+        async function loadImageElement(imageSource) {
+            return new Promise((resolve, reject) => {
+                const image = new Image();
+                image.onload = () => resolve(image);
+                image.onerror = () => reject(new Error('图片加载失败'));
+                image.src = imageSource;
+            });
+        }
+
+        async function detectWorksheetGrid(imageSource) {
+            const image = await loadImageElement(imageSource);
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = image.width;
+            canvas.height = image.height;
+            context.drawImage(image, 0, 0);
+
+            const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+            const isDarkPixel = (x, y) => {
+                const offset = (y * width + x) * 4;
+                const luminance = data[offset] * 0.299 + data[offset + 1] * 0.587 + data[offset + 2] * 0.114;
+                return luminance < 160;
+            };
+
+            const verticalStartY = Math.floor(height * 0.1);
+            const verticalEndY = Math.floor(height * 0.82);
+            const verticalSpan = verticalEndY - verticalStartY;
+            const verticalCandidates = [];
+
+            for (let x = 0; x < width; x++) {
+                let darkCount = 0;
+                for (let y = verticalStartY; y < verticalEndY; y++) {
+                    if (isDarkPixel(x, y)) darkCount++;
+                }
+                if (darkCount > verticalSpan * 0.55) {
+                    verticalCandidates.push(x);
+                }
+            }
+
+            const horizontalStartX = Math.floor(width * 0.07);
+            const horizontalEndX = Math.floor(width * 0.93);
+            const horizontalSpan = horizontalEndX - horizontalStartX;
+            const horizontalCandidates = [];
+
+            for (let y = Math.floor(height * 0.1); y < Math.floor(height * 0.84); y++) {
+                let darkCount = 0;
+                for (let x = horizontalStartX; x < horizontalEndX; x++) {
+                    if (isDarkPixel(x, y)) darkCount++;
+                }
+                if (darkCount > horizontalSpan * 0.55) {
+                    horizontalCandidates.push(y);
+                }
+            }
+
+            const verticalLines = findLongestRegularRun(clusterLinePositions(verticalCandidates), 30, 170);
+            const horizontalLines = findLongestRegularRun(clusterLinePositions(horizontalCandidates), 30, 90);
+
+            if (verticalLines.length < 12 || horizontalLines.length < 22) {
+                return null;
+            }
+
+            return {
+                verticalLines: verticalLines.slice(0, 12),
+                horizontalLines: horizontalLines.slice(0, 22)
+            };
+        }
+
+        let numberOcrWorkerPromise = null;
+        async function getNumberOcrWorker() {
+            if (!window.Tesseract || typeof window.Tesseract.createWorker !== 'function') {
+                throw new Error('OCR 组件加载失败，请稍后重试。');
+            }
+
+            if (!numberOcrWorkerPromise) {
+                numberOcrWorkerPromise = (async () => {
+                    const worker = await window.Tesseract.createWorker('eng', 1);
+                    await worker.setParameters({
+                        tessedit_char_whitelist: '0123456789',
+                        tessedit_pageseg_mode: window.Tesseract.PSM.SINGLE_WORD
+                    });
+                    return worker;
+                })();
+            }
+
+            return numberOcrWorkerPromise;
+        }
+
+        async function recognizeRectangleNumber(imageSource, rectangle) {
+            const worker = await getNumberOcrWorker();
+            const { data: { text } } = await worker.recognize(imageSource, { rectangle });
+            return normalizeOcrNumber(text);
+        }
+
+        function buildWorksheetExpression(left, operator, right) {
+            return `${left || '?'}${operator}${right || '?'}`;
+        }
+
+        function solveWorksheetExpression(left, operator, right) {
+            if (!left || !right) {
+                return {
+                    answer: '',
+                    status: '待人工补全',
+                    tag: 'warning'
+                };
+            }
+
+            return solveArithmeticExpression(`${left}${operator}${right}`);
+        }
+
+        async function extractWorksheetItemsFromSource(sourceEntry) {
+            if (!sourceEntry.imageSource) return [];
+
+            const grid = await detectWorksheetGrid(sourceEntry.imageSource);
+            if (!grid) return [];
+
+            const { verticalLines, horizontalLines } = grid;
+            const groups = [
+                { aCol: 1, bCol: 2, operators: ['×'] },
+                { aCol: 4, bCol: 5, operators: ['×'] },
+                { aCol: 7, bCol: 8, operators: ['+', '-'] }
+            ];
+            const items = [];
+            const totalCells = 20 * groups.length * 2;
+            let processedCells = 0;
+
+            for (let rowIndex = 0; rowIndex < 20; rowIndex++) {
+                const top = horizontalLines[rowIndex + 1];
+                const bottom = horizontalLines[rowIndex + 2];
+
+                for (const group of groups) {
+                    const getRectangle = (columnIndex) => {
+                        const left = verticalLines[columnIndex];
+                        const right = verticalLines[columnIndex + 1];
+                        const horizontalPadding = Math.max(5, Math.floor((right - left) * 0.08));
+                        const verticalPadding = Math.max(5, Math.floor((bottom - top) * 0.12));
+
+                        return {
+                            left: left + horizontalPadding,
+                            top: top + verticalPadding,
+                            width: Math.max(10, right - left - horizontalPadding * 2),
+                            height: Math.max(10, bottom - top - verticalPadding * 2)
+                        };
+                    };
+
+                    const leftValue = await recognizeRectangleNumber(sourceEntry.imageSource, getRectangle(group.aCol));
+                    processedCells++;
+                    updateFileSolverStatus(`表格识别中：${sourceEntry.source} 第 ${rowIndex + 1}/20 行 (${processedCells}/${totalCells})`);
+
+                    const rightValue = await recognizeRectangleNumber(sourceEntry.imageSource, getRectangle(group.bCol));
+                    processedCells++;
+                    updateFileSolverStatus(`表格识别中：${sourceEntry.source} 第 ${rowIndex + 1}/20 行 (${processedCells}/${totalCells})`);
+
+                    group.operators.forEach((operator) => {
+                        const solved = solveWorksheetExpression(leftValue, operator, rightValue);
+                        items.push({
+                            id: `${sourceEntry.source}-row-${rowIndex + 1}-${group.aCol}-${operator}`,
+                            source: `${sourceEntry.source} 第 ${rowIndex + 1} 行`,
+                            expression: buildWorksheetExpression(leftValue, operator, rightValue),
+                            answer: solved.answer,
+                            status: solved.status,
+                            tag: solved.tag
+                        });
+                    });
+                }
+            }
+
+            return items;
+        }
+
+        async function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('读取文件失败'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function recognizeTextFromImage(imageSource, progressLabel) {
+            if (!window.Tesseract || typeof window.Tesseract.recognize !== 'function') {
+                throw new Error('OCR 组件加载失败，请稍后重试。');
+            }
+
+            const result = await window.Tesseract.recognize(imageSource, 'eng', {
+                logger: ({ status, progress }) => {
+                    if (status === 'recognizing text') {
+                        updateFileSolverStatus(`${progressLabel} 识别中 ${Math.round((progress || 0) * 100)}%`);
+                    }
+                }
+            });
+
+            return result.data.text || '';
+        }
+
+        async function extractPdfSources(file) {
+            const pdfjsLib = await window.pdfjsReady;
+            if (!pdfjsLib || typeof pdfjsLib.getDocument !== 'function') {
+                throw new Error('PDF 组件加载失败，请稍后重试。');
+            }
+
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const sources = [];
+
+            for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+                updateFileSolverStatus(`正在处理 PDF 第 ${pageNumber}/${pdf.numPages} 页`);
+                const page = await pdf.getPage(pageNumber);
+                const viewport = page.getViewport({ scale: 2 });
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+
+                await page.render({ canvasContext: context, viewport }).promise;
+                const imageSource = canvas.toDataURL('image/png');
+                sources.push({
+                    source: `第 ${pageNumber} 页`,
+                    text: '',
+                    imageSource
+                });
+            }
+
+            return sources;
+        }
+
+        async function extractImageSources(file) {
+            const imageUrl = await readFileAsDataUrl(file);
+            return [{
+                source: '图片',
+                text: '',
+                imageSource: imageUrl
+            }];
+        }
+
+        function dedupeFileSolveItems(items) {
+            const seen = new Set();
+            return items.filter((item) => {
+                const key = `${item.source}|${item.expression}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+
+        async function processSelectedFile(file) {
+            if (!file || fileSolverState.isProcessing) return;
+
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+            const isImage = file.type.startsWith('image/');
+
+            if (!isPdf && !isImage) {
+                updateFileSolverStatus('暂不支持该文件类型，请上传 PDF 或图片。');
+                return;
+            }
+
+            fileSolverState.isProcessing = true;
+            fileSolverState.fileName = file.name;
+            fileSolverState.setName = file.name.replace(/\.[^.]+$/, '');
+            fileSolverState.items = [];
+            fileSolverState.sources = [];
+            document.getElementById('file-set-name-input').value = fileSolverState.setName;
+            renderFileSolveResults();
+
+            try {
+                updateFileSolverStatus('正在加载识别组件...');
+                await window.pdfjsReady;
+
+                const sources = isPdf
+                    ? await extractPdfSources(file)
+                    : await extractImageSources(file);
+
+                fileSolverState.sources = sources;
+                let items = [];
+
+                for (const sourceEntry of sources) {
+                    const worksheetItems = await extractWorksheetItemsFromSource(sourceEntry);
+                    if (worksheetItems.length > 0) {
+                        items.push(...worksheetItems);
+                    } else {
+                        if (!sourceEntry.text && sourceEntry.imageSource) {
+                            updateFileSolverStatus(`正在按普通算式模式识别 ${sourceEntry.source}`);
+                            sourceEntry.text = await recognizeTextFromImage(sourceEntry.imageSource, sourceEntry.source);
+                        }
+                        items.push(...extractExpressionsFromText(sourceEntry.text, sourceEntry.source));
+                    }
+                }
+
+                items = dedupeFileSolveItems(items);
+
+                fileSolverState.items = items;
+                if (items.length === 0) {
+                    updateFileSolverStatus('识别完成，但没有提取到可计算的算式，请检查文件清晰度或手动补录。');
+                } else if (items.some((item) => item.expression.includes('?'))) {
+                    updateFileSolverStatus(`识别完成，共提取 ${items.length} 道题，部分单元格需要人工补全。`);
+                } else {
+                    updateFileSolverStatus(`识别完成，共提取 ${items.length} 道题。你可以继续编辑算式或答案。`);
+                }
+            } catch (error) {
+                console.error(error);
+                updateFileSolverStatus(`处理失败：${error.message || '请稍后重试'}`);
+            } finally {
+                fileSolverState.isProcessing = false;
+                renderFileSolveResults();
+            }
+        }
+
+        function renderFileSolveResults() {
+            document.getElementById('file-solver-file-name').textContent = fileSolverState.fileName || '未导入';
+            document.getElementById('file-solver-item-count').textContent = String(fileSolverState.items.length);
+            document.getElementById('file-solver-solved-count').textContent = String(
+                fileSolverState.items.filter((item) => item.answer !== '').length
+            );
+            document.getElementById('file-solver-source-count').textContent = String(fileSolverState.sources.length);
+            document.getElementById('file-solver-status').textContent = fileSolverState.status;
+
+            const container = document.getElementById('file-solver-results');
+            if (fileSolverState.items.length === 0) {
+                container.innerHTML = `<div class="file-solver-empty">${escapeHtml(fileSolverState.status)}</div>`;
+                return;
+            }
+
+            const rows = fileSolverState.items.map((item, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><span class="file-solver-source">${escapeHtml(item.source)}</span></td>
+                    <td><textarea oninput="updateFileSolveExpression(${index}, this.value)">${escapeHtml(item.expression)}</textarea></td>
+                    <td><input type="text" value="${escapeHtml(item.answer)}" oninput="updateFileSolveAnswer(${index}, this.value)"></td>
+                    <td><span class="file-solver-tag ${escapeHtml(item.tag || 'warning')}">${escapeHtml(item.status || '待处理')}</span></td>
+                    <td><button class="btn btn-secondary" onclick="recalculateFileSolveItem(${index})">重算</button></td>
+                </tr>
+            `).join('');
+
+            container.innerHTML = `
+                <table class="file-solver-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>来源</th>
+                            <th>识别题目</th>
+                            <th>答案</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        function updateFileSolveExpression(index, value) {
+            const item = fileSolverState.items[index];
+            if (!item) return;
+            item.expression = value;
+            item.status = '已手动编辑';
+            item.tag = 'warning';
+        }
+
+        function updateFileSolveAnswer(index, value) {
+            const item = fileSolverState.items[index];
+            if (!item) return;
+            item.answer = value;
+            item.status = '答案已手动编辑';
+            item.tag = 'warning';
+        }
+
+        function recalculateFileSolveItem(index) {
+            const item = fileSolverState.items[index];
+            if (!item) return;
+            const solved = solveArithmeticExpression(item.expression);
+            item.answer = solved.answer;
+            item.status = solved.status;
+            item.tag = solved.tag;
+            renderFileSolveResults();
+        }
+
+        function recalculateAllFileSolveItems() {
+            fileSolverState.items = fileSolverState.items.map((item) => {
+                const solved = solveArithmeticExpression(item.expression);
+                return {
+                    ...item,
+                    answer: solved.answer,
+                    status: solved.status,
+                    tag: solved.tag
+                };
+            });
+            updateFileSolverStatus(fileSolverState.items.length ? '已重新计算全部条目。' : '当前没有可重算的条目。');
+            renderFileSolveResults();
+        }
+
+        async function copyFileSolveResults() {
+            if (fileSolverState.items.length === 0) {
+                updateFileSolverStatus('当前没有可复制的结果。');
+                return;
+            }
+
+            const text = fileSolverState.items
+                .map((item, index) => `${index + 1}. ${item.expression} = ${item.answer || '待补充'} (${item.source})`)
+                .join('\n');
+
+            try {
+                await navigator.clipboard.writeText(text);
+                updateFileSolverStatus('结果已复制到剪贴板。');
+            } catch (error) {
+                console.error(error);
+                updateFileSolverStatus('复制失败，请检查浏览器是否允许访问剪贴板。');
+            }
+        }
+
+        function clearFileSolveSession() {
+            fileSolverState.fileName = '';
+            fileSolverState.setName = '';
+            fileSolverState.status = '等待导入文件。';
+            fileSolverState.items = [];
+            fileSolverState.sources = [];
+            fileSolverState.isProcessing = false;
+            document.getElementById('file-set-name-input').value = '';
+            renderFileSolveResults();
+        }
 
         function getSettings() {
             const totalCount = parseInt(document.getElementById('total-count').value);
@@ -820,10 +3084,7 @@
             state.mode = 'normal';
             state.timeLimit = settings.timeLimit;
             state.questions = [];
-            state.current = 0;
-            state.correct = 0;
-            state.wrong = 0;
-            state.times = [];
+            resetQuizState();
 
             const total = count || settings.totalCount;
             for (let i = 0; i < total; i++) {
@@ -842,10 +3103,7 @@
             state.timeLimit = settings.timeLimit;
             state.countdownTime = minutes * 60;
             state.questions = [];
-            state.current = 0;
-            state.correct = 0;
-            state.wrong = 0;
-            state.times = [];
+            resetQuizState();
 
             document.getElementById('settings-card').classList.add('hidden');
             document.getElementById('quiz-card').classList.remove('hidden');
@@ -866,10 +3124,7 @@
             state.mode = 'timestable';
             state.timeLimit = parseInt(document.getElementById('time-limit').value);
             state.questions = [];
-            state.current = 0;
-            state.correct = 0;
-            state.wrong = 0;
-            state.times = [];
+            resetQuizState();
 
             const total = parseInt(document.getElementById('total-count').value);
             for (let i = 0; i < total; i++) {
@@ -910,10 +3165,7 @@
                 options: [],
                 quotientType: w.quotientType
             }));
-            state.current = 0;
-            state.correct = 0;
-            state.wrong = 0;
-            state.times = [];
+            resetQuizState();
             state.timeLimit = parseInt(document.getElementById('time-limit').value);
 
             document.getElementById('settings-card').classList.add('hidden');
@@ -1159,15 +3411,31 @@
                 mode: state.mode
             };
 
+            const rewardSummary = applyDailyRewards(total);
             saveHistory(result);
 
+            const rewardItemsHtml = rewardSummary.rewardItems.length
+                ? rewardSummary.rewardItems.map(item => `<li>${item}</li>`).join('')
+                : '<li>本轮未触发新的积分奖励。</li>';
+
             let html = `
+                <div class="reward-session">
+                    <div class="reward-session-head">
+                        <h4>打卡与积分结算</h4>
+                        <div class="reward-session-points">+${rewardSummary.earnedPoints} 分</div>
+                    </div>
+                    <ul>
+                        ${rewardItemsHtml}
+                    </ul>
+                    <p class="reward-note">当前连胜 ${rewardSummary.streakDays} 天，累计积分 ${rewardSummary.totalPoints} 分，今日累计完成 ${rewardSummary.todayQuestionCount} 题。</p>
+                    ${rewardSummary.milestoneTriggered ? '<p class="reward-milestone">已触发 30 天连胜里程碑奖励。</p>' : ''}
+                </div>
                 <div class="result-summary">
-                    <h3>🎉 恭喜完成！</h3>
+                    <h3>本轮训练完成</h3>
                     <div class="result-stats">
                         <div class="result-stat"><div class="value">${total}</div><div class="label">总题数</div></div>
-                        <div class="result-stat"><div class="value" style="color: var(--correct)">${state.correct}</div><div class="label">正确</div></div>
-                        <div class="result-stat"><div class="value" style="color: var(--wrong)">${state.wrong}</div><div class="label">错误</div></div>
+                        <div class="result-stat"><div class="value correct-value">${state.correct}</div><div class="label">正确</div></div>
+                        <div class="result-stat"><div class="value wrong-value">${state.wrong}</div><div class="label">错误</div></div>
                         <div class="result-stat"><div class="value">${accuracy}%</div><div class="label">正确率</div></div>
                         <div class="result-stat"><div class="value">${avgTime}秒</div><div class="label">平均用时</div></div>
                         <div class="result-stat"><div class="value">${state.times.length ? Math.min(...state.times).toFixed(1) : 0}秒</div><div class="label">最快用时</div></div>
@@ -1181,12 +3449,16 @@
             `;
             document.getElementById('result-content').innerHTML = html;
             document.getElementById('result-modal').classList.add('show');
+            renderRewardBoard();
+            renderHeroProgressPanel();
         }
 
         function closeResult() {
             document.getElementById('result-modal').classList.remove('show');
             document.getElementById('settings-card').classList.remove('hidden');
             document.getElementById('quiz-card').classList.add('hidden');
+            renderRewardBoard();
+            renderHeroProgressPanel();
         }
 
         function showModal(type) {
@@ -1194,6 +3466,7 @@
             if (type === 'history') renderHistory();
             if (type === 'ranking') showRankingTab('accuracy');
             if (type === 'wrong') renderWrongList();
+            if (type === 'saved-sets') renderSavedSets();
         }
 
         function closeModal(type) {
@@ -1218,7 +3491,7 @@
                 html += `<tr><td>${h.date}</td><td>${h.total}</td><td>${h.accuracy}%</td><td>${h.avgTime}秒</td><td>${modeText}</td></tr>`;
             });
             html += '</tbody></table>';
-            html += '<div class="btn-group" style="margin-top:16px"><button class="btn btn-danger" onclick="clearHistory()">清除历史</button></div>';
+            html += '<div class="btn-group tight"><button class="btn btn-danger" onclick="clearHistory()">清除历史</button></div>';
             document.getElementById('history-content').innerHTML = html;
         }
 
@@ -1227,6 +3500,7 @@
                 localStorage.removeItem('quizHistory');
                 localStorage.removeItem('quizRanking');
                 renderHistory();
+                renderHeroProgressPanel();
             }
         }
 
@@ -1248,10 +3522,10 @@
             if (tab === 'speed') sorted.sort((a, b) => a.avgTime - b.avgTime || b.accuracy - a.accuracy);
             if (tab === 'total') sorted.sort((a, b) => b.score - a.score);
 
-            const medals = ['🥇', '🥈', '🥉'];
             let html = '<table class="ranking-table"><thead><tr><th>#</th><th>日期</th><th>正确率</th><th>平均用时</th><th>得分</th></tr></thead><tbody>';
             sorted.slice(0, 10).forEach((r, i) => {
-                html += `<tr><td>${medals[i] || (i + 1)}</td><td>${r.date}</td><td>${r.accuracy}%</td><td>${r.avgTime}秒</td><td>${r.score}</td></tr>`;
+                const rankLabel = i < 3 ? `<span class="rank-badge">TOP ${i + 1}</span>` : i + 1;
+                html += `<tr><td>${rankLabel}</td><td>${r.date}</td><td>${r.accuracy}%</td><td>${r.avgTime}秒</td><td>${r.score}</td></tr>`;
             });
             html += '</tbody></table>';
             document.getElementById('ranking-content').innerHTML = html;
@@ -1268,11 +3542,11 @@
             wrongs.forEach((w, i) => {
                 html += `<div class="wrong-item">
                     <strong>${w.num1} ${w.op} ${w.num2} = ${w.answer}</strong>
-                    <span style="float:right;color:var(--wrong)">错误${w.wrongCount}次</span>
+                    <span class="wrong-item-meta">错误 ${w.wrongCount} 次</span>
                 </div>`;
             });
             html += '</div>';
-            html += `<div class="btn-group" style="margin-top:16px">
+            html += `<div class="btn-group tight">
                 <button class="btn btn-danger" onclick="clearWrong()">清除错题</button>
                 <button class="btn btn-primary" onclick="closeModal('wrong'); startWrongQuiz()">错题重做</button>
             </div>`;
@@ -1286,11 +3560,76 @@
             }
         }
 
+        function syncTipsWithSelection() {
+            const selectedTypes = new Set(
+                Array.from(document.querySelectorAll('.checkbox-group input:checked')).map((input) => input.value)
+            );
+
+            document.querySelectorAll('.tip-card').forEach((card) => {
+                if (card.dataset.tipGeneral === 'true') {
+                    card.classList.add('active');
+                    card.classList.remove('inactive');
+                    return;
+                }
+
+                const tipTypes = (card.dataset.tipTypes || '')
+                    .split(' ')
+                    .map((item) => item.trim())
+                    .filter(Boolean);
+                const isActive = tipTypes.some((type) => selectedTypes.has(type));
+
+                card.classList.toggle('active', isActive);
+                card.classList.toggle('inactive', !isActive);
+            });
+        }
+
         document.getElementById('answer-input').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 submitAnswer();
             }
+        });
+
+        document.getElementById('file-input').addEventListener('change', (e) => {
+            const [file] = e.target.files || [];
+            if (file) {
+                processSelectedFile(file);
+            }
+            e.target.value = '';
+        });
+
+        document.getElementById('saved-sets-import-input').addEventListener('change', (e) => {
+            const [file] = e.target.files || [];
+            if (file) {
+                importSavedSetsFromFile(file);
+            }
+            e.target.value = '';
+        });
+
+        const dropzone = document.getElementById('file-dropzone');
+        ['dragenter', 'dragover'].forEach((eventName) => {
+            dropzone.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+        });
+
+        ['dragleave', 'dragend', 'drop'].forEach((eventName) => {
+            dropzone.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                dropzone.classList.remove('dragover');
+            });
+        });
+
+        dropzone.addEventListener('drop', (event) => {
+            const [file] = event.dataTransfer.files || [];
+            if (file) {
+                processSelectedFile(file);
+            }
+        });
+
+        document.querySelectorAll('.checkbox-group input').forEach((input) => {
+            input.addEventListener('change', syncTipsWithSelection);
         });
 
         document.querySelectorAll('.modal').forEach(modal => {
@@ -1306,6 +3645,12 @@
                 document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show'));
             }
         });
+
+        syncTipsWithSelection();
+        renderDailyQuote();
+        renderRewardBoard();
+        renderHeroProgressPanel();
+        renderFileSolveResults();
     </script>
 </body>
 </html>
